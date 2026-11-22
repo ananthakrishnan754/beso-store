@@ -414,7 +414,7 @@ const SlideContent = React.memo(function SlideContent({
         {/* Topline: Frosted badge with glowing dot + Rating */}
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/80 dark:border-white/20 bg-white/55 dark:bg-white/10 text-accent text-[11px] font-bold tracking-widest uppercase shadow-sm backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-[#FF5500] shadow-[0_0_0_3px_rgba(255,85,0,0.2)] dark:shadow-[0_0_0_3px_rgba(255,85,0,0.28)]" />
+            <span className="w-2 h-2 rounded-full bg-accent shadow-[0_0_0_3px_rgba(255,85,0,0.2)] dark:shadow-[0_0_0_3px_rgba(255,85,0,0.28)]" />
             <span>{slide.badge}</span>
           </div>
 

@@ -185,7 +185,7 @@ export default function ComparePage() {
           Side-By-Side Comparison
         </p>
         <h1 className="text-3xl md:text-5xl font-display font-bold text-ink tracking-tight leading-tight">
-          Calibrated Specifications, <span className="bg-gradient-to-r from-[#FF7A1A] via-[#FF5500] to-[#E04400] bg-clip-text text-transparent">Simplified.</span>
+          Calibrated Specifications, <span className="brand-gradient-text">Simplified.</span>
         </h1>
         <p className="text-ink/65 text-sm md:text-base mt-3 leading-relaxed">
           Select up to {MAX} contract-grade models to cross-examine ergonomics, dimensions, warranties, and pricing.

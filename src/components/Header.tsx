@@ -13,46 +13,51 @@ const NAV_ITEMS = [
   {label: 'Compare', href: '/compare'},
 ];
 
+const THEME_CYCLE = ['dark-obsidian-oak', 'oak-clean-modern', 'rich-amber'] as const;
+type CycleTheme = (typeof THEME_CYCLE)[number];
+
+const THEME_META: Record<CycleTheme, {label: string; color: string; mode: 'dark' | 'light'}> = {
+  'dark-obsidian-oak': {label: 'Black', color: '#060504', mode: 'dark'},
+  'oak-clean-modern': {label: 'White', color: '#f5eee3', mode: 'light'},
+  'rich-amber': {label: 'Amber', color: '#140C07', mode: 'dark'},
+};
+
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const {cartCount, openDrawer} = useCart();
-  const [isDark, setIsDark] = useState(true);
+  const [theme, setTheme] = useState<CycleTheme>('dark-obsidian-oak');
 
   // Sync state with DOM on mount
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark-obsidian-oak';
-    const isDarkTheme = currentTheme === 'dark-obsidian-oak' || document.documentElement.classList.contains('dark');
-    setIsDark(isDarkTheme);
+    if ((THEME_CYCLE as readonly string[]).includes(currentTheme)) {
+      setTheme(currentTheme as CycleTheme);
+    }
   }, []);
 
+  const nextTheme = THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
+  const nextMeta = THEME_META[nextTheme];
+
   const toggleTheme = () => {
-    const nextDark = !isDark;
-    setIsDark(nextDark);
-
     const root = document.documentElement;
-    const themeName = nextDark ? 'dark-obsidian-oak' : 'oak-clean-modern';
-    const themeColor = nextDark ? '#060504' : '#f5eee3';
-    const colorScheme = nextDark ? 'dark' : 'light';
+    const meta = THEME_META[nextTheme];
 
-    root.setAttribute('data-theme', themeName);
-    if (nextDark) {
-      root.classList.remove('light');
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-      root.classList.add('light');
-    }
-    root.style.colorScheme = colorScheme;
+    root.setAttribute('data-theme', nextTheme);
+    root.classList.remove('light', 'dark');
+    root.classList.add(meta.mode);
+    root.style.colorScheme = meta.mode;
 
     try {
-      localStorage.setItem('beso-theme', themeName);
+      localStorage.setItem('beso-theme', nextTheme);
     } catch {}
 
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
-      meta.setAttribute('content', themeColor);
+    const metaTag = document.querySelector('meta[name="theme-color"]');
+    if (metaTag) {
+      metaTag.setAttribute('content', meta.color);
     }
+
+    setTheme(nextTheme);
   };
 
   return (
@@ -127,19 +132,24 @@ export function Header() {
               type="button"
               onClick={toggleTheme}
               className="flex items-center justify-center w-8 h-8 rounded-full bg-white/40 dark:bg-white/5 hover:bg-white/80 dark:hover:bg-white/15 text-ink/80 hover:text-ink border border-white/60 dark:border-white/10 backdrop-blur-md shadow-sm transition-all duration-200"
-              title={isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
-              aria-label={isDark ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
+              title={`Switch to ${nextMeta.label} Theme`}
+              aria-label={`Switch to ${nextMeta.label} Theme`}
             >
-              {isDark ? (
-                /* Sun Icon (warm amber) */
+              {theme === 'dark-obsidian-oak' ? (
+                /* Sun Icon (next: white theme) */
                 <svg className="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="12" cy="12" r="4" />
                   <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
                 </svg>
-              ) : (
-                /* Moon Icon */
+              ) : theme === 'oak-clean-modern' ? (
+                /* Moon Icon (next: amber theme) */
                 <svg className="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              ) : (
+                /* Amber theme icon (next: black theme) */
+                <svg className="w-4 h-4 text-[#FC8715]" viewBox="0 0 24 24" fill="currentColor">
+                  <circle cx="12" cy="12" r="7" />
                 </svg>
               )}
             </button>
@@ -203,7 +213,10 @@ export function Header() {
                 onClick={toggleTheme}
                 className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/80 dark:border-white/15 bg-white/70 dark:bg-white/10 backdrop-blur-md text-xs font-bold text-ink shadow-sm"
               >
-                <span>{isDark ? '☀️ Switch to Light' : '🌙 Switch to Dark'}</span>
+                <span>
+                  {theme === 'dark-obsidian-oak' ? '☀️' : theme === 'oak-clean-modern' ? '🌙' : '🟠'}{' '}
+                  Switch to {nextMeta.label}
+                </span>
               </button>
             </div>
           </nav>

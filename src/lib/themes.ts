@@ -9,7 +9,8 @@ export type ThemeId =
   | 'forest-calm'
   | 'coastal-breeze'
   | 'bordeaux-velvet'
-  | 'graphite-mono';
+  | 'graphite-mono'
+  | 'rich-amber';
 
 export interface Theme {
   id: ThemeId;
@@ -38,6 +39,15 @@ export const THEMES: Theme[] = [
     display: 'Fraunces',
     swatch: {app: '#060504', accent: '#E24A2B', ink: '#FAF5EC'},
     heroVideo: '/assets/videos/hero-bg-dark-oak.webm',
+  },
+  {
+    id: 'rich-amber',
+    name: 'Rich Amber',
+    tagline: 'Logo amber, golden caramel & warm obsidian',
+    mode: 'dark',
+    sans: 'Inter',
+    display: 'Poppins',
+    swatch: {app: '#140C07', accent: '#C96604', ink: '#FBF4EE'},
   },
   {
     id: 'night-luxe',

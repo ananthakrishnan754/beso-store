@@ -1024,8 +1024,12 @@ html[data-design-mode='1'] .scroll-progress {
 [data-theme] {
   --accent-rgb: 255 85 0;
   --accent-2-rgb: 255 107 0;
+  --accent-hover-rgb: 224 68 0;
   --on-accent-rgb: 255 255 255;
   --brand-lime: 255 85 0;
+  --brand-grad-1-rgb: 255 122 26;
+  --brand-grad-2-rgb: 255 85 0;
+  --brand-grad-3-rgb: 224 68 0;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Poppins', system-ui, sans-serif;
 }
@@ -1133,5 +1137,61 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] .product-stage-
     #303030 0%,
     #222222 50%,
     #111111 85%
+  );
+}
+
+/* ─── Rich Amber — third client theme (logo colour + golden caramel) ─────── */
+[data-theme='rich-amber'] {
+  color-scheme: dark;
+  --app-rgb: 20 12 7;
+  --surface-rgb: 34 20 11;
+  --surface-2-rgb: 45 28 15;
+  --surface-subtle-rgb: 27 16 9;
+  --ink-rgb: 251 244 238;
+  --soft-rgb: 215 197 176;
+  --faint-rgb: 166 138 110;
+  --accent-rgb: 201 102 4;
+  --accent-2-rgb: 252 127 4;
+  --accent-hover-rgb: 252 135 21;
+  --on-accent-rgb: 251 244 238;
+  --danger-rgb: 220 80 60;
+  --gold-rgb: 224 154 69;
+  --line-rgb: 255 255 255;
+  --line-strong-rgb: 255 255 255;
+  --glass: rgba(34, 20, 11, 0.88);
+  --shadow-color: rgba(0, 0, 0, 0.65);
+  --shadow-color-strong: rgba(0, 0, 0, 0.85);
+  --glow-rgb: 201 102 4;
+  --glow-color: rgba(201, 102, 4, 0.3);
+  --glow-strong: rgba(252, 135, 21, 0.55);
+  --brand-lime: 201 102 4;
+  --brand-grad-1-rgb: 252 135 21;
+  --brand-grad-2-rgb: 201 102 4;
+  --brand-grad-3-rgb: 196 122 44;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Poppins', system-ui, sans-serif;
+}
+
+.brand-gradient-text {
+  background-image: linear-gradient(
+    90deg,
+    rgb(var(--brand-grad-1-rgb)),
+    rgb(var(--brand-grad-2-rgb)),
+    rgb(var(--brand-grad-3-rgb))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme='rich-amber'] .product-stage {
+  background-color: rgb(var(--surface-rgb));
+}
+[data-theme='rich-amber'] .product-stage-glow {
+  background: radial-gradient(
+    120% 90% at 50% 35%,
+    rgb(var(--surface-2-rgb)) 0%,
+    rgb(var(--surface-rgb)) 50%,
+    rgb(var(--app-rgb)) 85%
   );
 }

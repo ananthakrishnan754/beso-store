@@ -60,7 +60,7 @@ export function AboutView() {
         className="fixed inset-0 pointer-events-none z-0 opacity-40"
         style={{
           background:
-            'radial-gradient(circle at 12% 15%, rgba(255, 85, 0, 0.16), transparent 45%), radial-gradient(circle at 88% 75%, rgba(255, 107, 0, 0.12), transparent 50%)',
+            'radial-gradient(circle at 12% 15%, rgb(var(--accent-rgb) / 0.16), transparent 45%), radial-gradient(circle at 88% 75%, rgb(var(--accent-2-rgb) / 0.12), transparent 50%)',
         }}
       />
 
@@ -68,14 +68,14 @@ export function AboutView() {
         {/* ─── 1. Hero Section (Quiet Editorial Entry in Poppins & Inter) ─── */}
         <section className="space-y-4 max-w-4xl">
           <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#FF5500] shadow-[0_0_10px_#FF5500] animate-pulse" />
-            <span className="text-xs font-['Poppins',sans-serif] font-bold text-[#FF5500] tracking-[0.25em] uppercase">
+            <span className="w-2 h-2 rounded-full bg-accent shadow-[0_0_10px_#FF5500] animate-pulse" />
+            <span className="text-xs font-['Poppins',sans-serif] font-bold text-accent tracking-[0.25em] uppercase">
               Philosophy &amp; Atelier
             </span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] font-['Poppins',sans-serif] font-extrabold text-ink tracking-tight leading-[1.08]">
             Furniture That Calibrates<br />
-            <span className="text-[#FF5500] drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
+            <span className="text-accent drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
               Body, Mind &amp; Space
             </span>
           </h1>
@@ -88,13 +88,13 @@ export function AboutView() {
             className="absolute inset-0 pointer-events-none rounded-[2.8rem]"
             style={{
               background:
-                'radial-gradient(ellipse at 8% 8%, rgba(255,255,255,0.7), transparent 48%), radial-gradient(ellipse at 92% 92%, rgba(255, 85, 0, 0.12), transparent 45%)',
+                'radial-gradient(ellipse at 8% 8%, rgba(255,255,255,0.7), transparent 48%), radial-gradient(ellipse at 92% 92%, rgb(var(--accent-rgb) / 0.12), transparent 45%)',
             }}
           />
 
           <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <span className="text-xs font-['Poppins',sans-serif] font-bold text-[#FF5500] uppercase tracking-widest block mb-1">
+              <span className="text-xs font-['Poppins',sans-serif] font-bold text-accent uppercase tracking-widest block mb-1">
                 Store &amp; Workshop Walkthrough
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-['Poppins',sans-serif] font-bold text-ink tracking-tight">
@@ -110,13 +110,13 @@ export function AboutView() {
                 href="https://maps.app.goo.gl/SvXdqnLb9Jdx9hBx8"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 rounded-full bg-[#FF5500] hover:bg-[#E04400] text-white text-xs font-['Poppins',sans-serif] font-bold uppercase tracking-wider hover:translate-y-[-2px] shadow-[0_10px_25px_rgba(255,85,0,0.35)] transition-all active:scale-95"
+                className="px-6 py-3 rounded-full bg-accent hover:bg-[rgb(var(--accent-hover-rgb))] text-white text-xs font-['Poppins',sans-serif] font-bold uppercase tracking-wider hover:translate-y-[-2px] shadow-[0_10px_25px_rgba(255,85,0,0.35)] transition-all active:scale-95"
               >
                 Get Directions ↗
               </a>
               <Link
                 href="/contact?intent=consultation#contact-form"
-                className="px-6 py-3 rounded-full bg-white/70 dark:bg-white/10 backdrop-blur-md border border-white/80 dark:border-white/20 text-xs font-['Poppins',sans-serif] font-semibold text-ink hover:text-[#FF5500] hover:border-[#FF5500]/40 transition-all shadow-sm active:scale-95"
+                className="px-6 py-3 rounded-full bg-white/70 dark:bg-white/10 backdrop-blur-md border border-white/80 dark:border-white/20 text-xs font-['Poppins',sans-serif] font-semibold text-ink hover:text-accent hover:border-accent/40 transition-all shadow-sm active:scale-95"
               >
                 Book Consultation
               </Link>
@@ -140,7 +140,7 @@ export function AboutView() {
 
             {/* Video Overlay Top Badge */}
             <div className="absolute top-4 left-4 z-20 flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-xl border border-white/20 text-white/95 text-[11px] font-['Inter',sans-serif] font-medium tracking-wide shadow-lg">
-              <span className="w-2 h-2 rounded-full bg-[#FF5500] animate-pulse shadow-[0_0_10px_#FF5500]" />
+              <span className="w-2 h-2 rounded-full bg-accent animate-pulse shadow-[0_0_10px_#FF5500]" />
               <span>Live Showroom Feed · Abids, Hyderabad</span>
             </div>
 
@@ -187,24 +187,24 @@ export function AboutView() {
 
           {/* Showroom Specs Row */}
           <div className="relative z-10 grid sm:grid-cols-3 gap-4 pt-4 border-t border-white/60 dark:border-white/10 text-xs text-ink/75">
-            <div className="p-4 rounded-2xl bg-white/60 dark:bg-[#1A120B]/70 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-sm transition-all hover:bg-white/80 dark:hover:bg-[#20150D]/80 hover:border-[#FF5500]/30">
+            <div className="p-4 rounded-2xl bg-white/60 dark:bg-[#1A120B]/70 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-sm transition-all hover:bg-white/80 dark:hover:bg-[#20150D]/80 hover:border-accent/30">
               <div className="flex items-center justify-between mb-1.5">
                 <span className="font-['Poppins',sans-serif] font-bold text-ink text-sm">Showroom Testing Bay</span>
-                <span className="font-['Poppins',sans-serif] text-[11px] text-[#FF5500] font-bold tracking-wider">01</span>
+                <span className="font-['Poppins',sans-serif] text-[11px] text-accent font-bold tracking-wider">01</span>
               </div>
               <span className="font-['Inter',sans-serif] text-ink/70 leading-relaxed">Test 40+ configured ergonomic chairs, dual-motor desks, and material swatches in person.</span>
             </div>
-            <div className="p-4 rounded-2xl bg-white/60 dark:bg-[#1A120B]/70 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-sm transition-all hover:bg-white/80 dark:hover:bg-[#20150D]/80 hover:border-[#FF5500]/30">
+            <div className="p-4 rounded-2xl bg-white/60 dark:bg-[#1A120B]/70 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-sm transition-all hover:bg-white/80 dark:hover:bg-[#20150D]/80 hover:border-accent/30">
               <div className="flex items-center justify-between mb-1.5">
                 <span className="font-['Poppins',sans-serif] font-bold text-ink text-sm">Ergonomic Specialists</span>
-                <span className="font-['Poppins',sans-serif] text-[11px] text-[#FF5500] font-bold tracking-wider">02</span>
+                <span className="font-['Poppins',sans-serif] text-[11px] text-accent font-bold tracking-wider">02</span>
               </div>
               <span className="font-['Inter',sans-serif] text-ink/70 leading-relaxed">Personalized posture consults and workspace planning with certified consultants.</span>
             </div>
-            <div className="p-4 rounded-2xl bg-white/60 dark:bg-[#1A120B]/70 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-sm transition-all hover:bg-white/80 dark:hover:bg-[#20150D]/80 hover:border-[#FF5500]/30">
+            <div className="p-4 rounded-2xl bg-white/60 dark:bg-[#1A120B]/70 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-sm transition-all hover:bg-white/80 dark:hover:bg-[#20150D]/80 hover:border-accent/30">
               <div className="flex items-center justify-between mb-1.5">
                 <span className="font-['Poppins',sans-serif] font-bold text-ink text-sm">Pan-India Dispatches</span>
-                <span className="font-['Poppins',sans-serif] text-[11px] text-[#FF5500] font-bold tracking-wider">03</span>
+                <span className="font-['Poppins',sans-serif] text-[11px] text-accent font-bold tracking-wider">03</span>
               </div>
               <span className="font-['Inter',sans-serif] text-ink/70 leading-relaxed">Direct dispatches supported by our 12,000 sq ft centralized warehousing hub.</span>
             </div>
@@ -215,11 +215,11 @@ export function AboutView() {
         <section className="rounded-[2.5rem] border border-white/85 dark:border-white/15 bg-gradient-to-br from-white/80 via-white/60 to-[#FFF7EC]/50 dark:from-[#1F150D]/90 dark:via-[#170E08]/85 dark:to-[#0F0A06]/90 backdrop-blur-2xl p-6 sm:p-10 md:p-12 shadow-[0_28px_80px_rgba(79,49,20,0.12),_inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.6),_inset_0_1px_0_rgba(255,255,255,0.12)] space-y-8 relative overflow-hidden">
           <div
             className="absolute -top-24 -left-24 w-72 h-72 pointer-events-none rounded-full blur-3xl opacity-20"
-            style={{ background: 'radial-gradient(circle, #FF5500, transparent 70%)' }}
+            style={{ background: 'radial-gradient(circle, rgb(var(--accent-rgb)), transparent 70%)' }}
           />
 
           <div className="relative z-10">
-            <span className="text-xs font-['Poppins',sans-serif] font-bold text-[#FF5500] uppercase tracking-widest block mb-1">
+            <span className="text-xs font-['Poppins',sans-serif] font-bold text-accent uppercase tracking-widest block mb-1">
               Building Since 2019
             </span>
             <h2 className="text-2xl sm:text-4xl font-['Poppins',sans-serif] font-bold text-ink tracking-tight">
@@ -231,9 +231,9 @@ export function AboutView() {
             {MILESTONES.map((m) => (
               <div
                 key={m.year}
-                className="p-5 rounded-2xl border border-white/80 dark:border-white/15 bg-white/70 dark:bg-[#1A120B]/75 backdrop-blur-xl shadow-[0_16px_36px_rgba(0,0,0,0.06),_inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_16px_36px_rgba(0,0,0,0.4),_inset_0_1px_0_rgba(255,255,255,0.1)] space-y-2.5 relative transition-all duration-300 hover:-translate-y-1 hover:border-[#FF5500]/50 hover:shadow-[0_16px_36px_rgba(255,85,0,0.15)] group"
+                className="p-5 rounded-2xl border border-white/80 dark:border-white/15 bg-white/70 dark:bg-[#1A120B]/75 backdrop-blur-xl shadow-[0_16px_36px_rgba(0,0,0,0.06),_inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_16px_36px_rgba(0,0,0,0.4),_inset_0_1px_0_rgba(255,255,255,0.1)] space-y-2.5 relative transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_16px_36px_rgba(255,85,0,0.15)] group"
               >
-                <div className="text-2xl sm:text-3xl font-['Poppins',sans-serif] font-extrabold text-[#FF5500] tracking-tight group-hover:scale-105 transition-transform">
+                <div className="text-2xl sm:text-3xl font-['Poppins',sans-serif] font-extrabold text-accent tracking-tight group-hover:scale-105 transition-transform">
                   {m.year}
                 </div>
                 <h4 className="font-['Poppins',sans-serif] font-bold text-xs sm:text-sm text-ink leading-snug">
@@ -252,7 +252,7 @@ export function AboutView() {
           <div
             className="absolute top-0 right-0 w-[450px] h-[450px] pointer-events-none"
             style={{
-              background: 'radial-gradient(circle at 100% 0%, rgba(255, 85, 0, 0.22), transparent 70%)',
+              background: 'radial-gradient(circle at 100% 0%, rgb(var(--accent-rgb) / 0.22), transparent 70%)',
             }}
           />
 
@@ -285,13 +285,13 @@ export function AboutView() {
           <div className="flex items-center justify-center gap-3 pt-2 flex-wrap">
             <Link
               href="/products"
-              className="px-8 py-3.5 rounded-full bg-[#FF5500] hover:bg-[#E04400] text-white text-xs font-['Poppins',sans-serif] font-bold uppercase tracking-widest shadow-[0_12px_28px_rgba(255,85,0,0.35)] hover:scale-105 active:scale-95 transition-all"
+              className="px-8 py-3.5 rounded-full bg-accent hover:bg-[rgb(var(--accent-hover-rgb))] text-white text-xs font-['Poppins',sans-serif] font-bold uppercase tracking-widest shadow-[0_12px_28px_rgba(255,85,0,0.35)] hover:scale-105 active:scale-95 transition-all"
             >
               Explore Shop →
             </Link>
             <Link
               href="/contact?intent=consultation#contact-form"
-              className="px-8 py-3.5 rounded-full bg-white/70 dark:bg-white/10 backdrop-blur-md border border-white/80 dark:border-white/20 text-xs font-['Poppins',sans-serif] font-semibold text-ink hover:text-[#FF5500] hover:border-[#FF5500]/40 active:scale-95 transition-all shadow-sm"
+              className="px-8 py-3.5 rounded-full bg-white/70 dark:bg-white/10 backdrop-blur-md border border-white/80 dark:border-white/20 text-xs font-['Poppins',sans-serif] font-semibold text-ink hover:text-accent hover:border-accent/40 active:scale-95 transition-all shadow-sm"
             >
               Consult an Ergonomist ↗
             </Link>

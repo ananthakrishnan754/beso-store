@@ -77,7 +77,7 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var k='beso-theme';var theme=localStorage.getItem(k)||'dark-obsidian-oak';var isLight=theme==='oak-clean-modern'||theme==='ivory-minimal'||theme==='nordic-white'||theme==='walnut-midcentury'||theme==='coastal-breeze';var mode=isLight?'light':'dark';var root=document.documentElement;root.setAttribute('data-theme',theme);root.style.colorScheme=mode;root.className=mode;var meta=document.querySelector('meta[name="theme-color"]');if(meta){meta.setAttribute('content',isLight?'#f5eee3':'#060504');}}catch(e){document.documentElement.setAttribute('data-theme','dark-obsidian-oak');document.documentElement.className='dark';}})();`,
+            __html: `(function(){try{var k='beso-theme';var theme=localStorage.getItem(k)||'dark-obsidian-oak';var isLight=theme==='oak-clean-modern'||theme==='ivory-minimal'||theme==='nordic-white'||theme==='walnut-midcentury'||theme==='coastal-breeze';var mode=isLight?'light':'dark';var themeColor=theme==='rich-amber'?'#140C07':(isLight?'#f5eee3':'#060504');var root=document.documentElement;root.setAttribute('data-theme',theme);root.style.colorScheme=mode;root.className=mode;var meta=document.querySelector('meta[name="theme-color"]');if(meta){meta.setAttribute('content',themeColor);}}catch(e){document.documentElement.setAttribute('data-theme','dark-obsidian-oak');document.documentElement.className='dark';}})();`,
           }}
         />
       </head>
