@@ -47,7 +47,7 @@ export const THEMES: Theme[] = [
     mode: 'dark',
     sans: 'Inter',
     display: 'Poppins',
-    swatch: {app: '#140C07', accent: '#C96604', ink: '#FBF4EE'},
+    swatch: {app: '#140C07', accent: '#96581B', ink: '#FBF4EE'},
   },
   {
     id: 'night-luxe',

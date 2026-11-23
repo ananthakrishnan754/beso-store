@@ -1150,7 +1150,7 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] .product-stage-
   --ink-rgb: 251 244 238;
   --soft-rgb: 215 197 176;
   --faint-rgb: 166 138 110;
-  --accent-rgb: 201 102 4;
+  --accent-rgb: 150 88 27;
   --accent-2-rgb: 252 127 4;
   --accent-hover-rgb: 252 135 21;
   --on-accent-rgb: 251 244 238;
@@ -1161,12 +1161,12 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] .product-stage-
   --glass: rgba(34, 20, 11, 0.88);
   --shadow-color: rgba(0, 0, 0, 0.65);
   --shadow-color-strong: rgba(0, 0, 0, 0.85);
-  --glow-rgb: 201 102 4;
-  --glow-color: rgba(201, 102, 4, 0.3);
+  --glow-rgb: 150 88 27;
+  --glow-color: rgba(150, 88, 27, 0.3);
   --glow-strong: rgba(252, 135, 21, 0.55);
-  --brand-lime: 201 102 4;
+  --brand-lime: 150 88 27;
   --brand-grad-1-rgb: 252 135 21;
-  --brand-grad-2-rgb: 201 102 4;
+  --brand-grad-2-rgb: 150 88 27;
   --brand-grad-3-rgb: 196 122 44;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Poppins', system-ui, sans-serif;
