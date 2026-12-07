@@ -257,7 +257,7 @@ export default function ComparePage() {
                 <div
                   className={`absolute top-3.5 right-3.5 z-10 flex items-center justify-center w-7 h-7 rounded-full border transition-all ${
                     isSelected
-                      ? 'bg-accent border-accent text-white shadow-md'
+                      ? 'bg-white border-white text-[#140C07] shadow-md ring-1 ring-black/10'
                       : 'border-white/80 dark:border-white/20 bg-white/80 dark:bg-black/50 text-transparent'
                   }`}
                 >
@@ -342,7 +342,7 @@ export default function ComparePage() {
                 ))}
               </div>
               <div className="text-xs font-bold text-ink whitespace-nowrap truncate">
-                <span className="text-accent">{selected.length}</span>/{MAX} selected
+                <span className="text-ink dark:text-white">{selected.length}</span>/{MAX} selected
               </div>
             </div>
 
