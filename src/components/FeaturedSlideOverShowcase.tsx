@@ -426,11 +426,8 @@ const SlideContent = React.memo(function SlideContent({
           </div>
         </div>
 
-        {/* Eyebrow, Title & Editorial Description */}
+        {/* Title & Editorial Description */}
         <div>
-          <p className="text-[10px] sm:text-[11px] font-bold tracking-[0.28em] text-[#88796B] dark:text-[#A8988A] uppercase mb-1 sm:mb-1.5">
-            THE FLAGSHIP ENGINEERING LINE
-          </p>
           <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] font-display font-bold text-ink tracking-tight leading-[1.06]">
             {slide.name}
           </h3>
@@ -446,7 +443,7 @@ const SlideContent = React.memo(function SlideContent({
               key={f.category}
               className="min-h-[105px] sm:min-h-[120px] p-2.5 sm:p-3 text-center rounded-2xl border border-white/70 dark:border-white/15 bg-white/45 dark:bg-white/5 backdrop-blur-md shadow-[0_8px_20px_rgba(77,48,21,0.04)] flex flex-col items-center justify-between transition-all hover:bg-white/60 dark:hover:bg-white/10 hover:shadow-md"
             >
-              <div className="w-8 h-8 rounded-full border border-white/90 dark:border-white/20 bg-white/70 dark:bg-white/10 text-accent flex items-center justify-center text-xs font-bold shadow-sm">
+              <div className="w-8 h-8 rounded-full border border-white/90 dark:border-white/20 bg-white/70 dark:bg-white/10 text-accent flex items-center justify-center text-xs font-bold shadow-sm showcase-spec-icon">
                 {f.icon}
               </div>
               <div className="my-0.5">
@@ -483,7 +480,7 @@ const SlideContent = React.memo(function SlideContent({
           </div>
 
           <div className="text-xs text-ink/65 flex items-center gap-1.5 font-medium">
-            <span className="text-accent font-bold">♧</span>
+            <span className="text-[rgb(var(--accent-rgb))] font-bold">♧</span>
             <span>PAN-India White-Glove Setup · 5–7 Yr Warranty</span>
           </div>
 
@@ -492,7 +489,7 @@ const SlideContent = React.memo(function SlideContent({
             <button
               type="button"
               onClick={() => onAddToCart(activeProduct, 1)}
-              className="px-6 sm:px-8 py-3 rounded-full bg-[#2D1B10] text-[#FFFAF3] text-xs font-extrabold uppercase tracking-wider shadow-[0_10px_22px_rgba(61,37,29,0.25)] hover:translate-y-[-2px] hover:shadow-[0_14px_28px_rgba(61,37,29,0.3)] active:translate-y-0 transition-all flex items-center gap-2"
+              className="showcase-cta px-6 sm:px-8 py-3 rounded-full bg-[#2D1B10] text-[#FFFAF3] text-xs font-extrabold uppercase tracking-wider shadow-[0_10px_22px_rgba(61,37,29,0.25)] hover:translate-y-[-2px] hover:shadow-[0_14px_28px_rgba(61,37,29,0.3)] active:translate-y-0 transition-all flex items-center gap-2"
             >
               <span>♧</span>
               <span>Add to Cart</span>
@@ -501,7 +498,7 @@ const SlideContent = React.memo(function SlideContent({
             {/* Secondary Full Specs glass button */}
             <Link
               href={`/products/${slide.slug}`}
-              className="px-5 py-3 rounded-full bg-white/55 dark:bg-white/10 backdrop-blur-md border border-white/80 dark:border-white/20 text-xs font-bold text-ink hover:bg-white/75 transition-all shadow-sm flex items-center gap-1.5"
+              className="showcase-secondary px-5 py-3 rounded-full bg-white/55 dark:bg-white/10 backdrop-blur-md border border-white/80 dark:border-white/20 text-xs font-bold text-ink hover:bg-white/75 transition-all shadow-sm flex items-center gap-1.5"
             >
               <span>Full Specs</span>
               <span>→</span>
@@ -515,7 +512,7 @@ const SlideContent = React.memo(function SlideContent({
                 className={`w-11 h-11 rounded-full border backdrop-blur-md transition-all flex items-center justify-center shadow-sm ${
                   wishlisted
                     ? 'bg-rose-50 border-rose-300 text-rose-500'
-                    : 'bg-white/55 dark:bg-white/10 border-white/80 dark:border-white/20 text-ink/60 hover:text-rose-500 hover:bg-white/75'
+                    : 'showcase-secondary bg-white/55 dark:bg-white/10 border-white/80 dark:border-white/20 text-ink/60 hover:text-rose-500 hover:bg-white/75'
                 }`}
                 title={wishlisted ? 'In Wishlist' : 'Add to Wishlist'}
                 aria-label="Wishlist"
@@ -539,8 +536,8 @@ const SlideContent = React.memo(function SlideContent({
                 onClick={() => toggleCompare(slide.id)}
                 className={`h-11 px-4 rounded-full border backdrop-blur-md transition-all inline-flex items-center justify-center gap-2 text-xs font-bold shadow-sm ${
                   comparing
-                    ? 'bg-accent border-accent text-white'
-                    : 'bg-white/55 dark:bg-white/10 border-white/80 dark:border-white/20 text-ink/60 hover:text-ink hover:bg-white/75'
+                    ? 'showcase-compare-active bg-accent/25 border-accent text-accent'
+                    : 'showcase-secondary bg-white/55 dark:bg-white/10 border-white/80 dark:border-white/20 text-ink/60 hover:text-ink hover:bg-white/75'
                 }`}
                 title={comparing ? 'Comparing' : 'Compare'}
                 aria-label="Compare"

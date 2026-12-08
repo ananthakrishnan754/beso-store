@@ -1200,6 +1200,35 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] .product-stage-
   -webkit-text-fill-color: transparent;
 }
 
+/* Featured showcase button combo: brown button/white text + white
+   button/brown text. Scoped to Amber so Black and White stay unchanged. */
+[data-theme='rich-amber'] .showcase-cta {
+  background-color: rgb(var(--accent-rgb));
+  color: #fff;
+}
+[data-theme='rich-amber'] .showcase-cta:hover {
+  background-color: rgb(var(--accent-hover-rgb));
+}
+[data-theme='rich-amber'] .showcase-secondary {
+  background-color: #fff !important;
+  border-color: #fff !important;
+  color: rgb(var(--accent-rgb));
+}
+[data-theme='rich-amber'] .showcase-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  color: rgb(var(--accent-rgb));
+}
+[data-theme='rich-amber'] .showcase-compare-active {
+  background-color: rgb(var(--accent-rgb));
+  border-color: rgb(var(--accent-rgb));
+  color: #fff;
+}
+[data-theme='rich-amber'] .showcase-spec-icon {
+  background-color: #fff !important;
+  border-color: #fff !important;
+  color: rgb(var(--accent-rgb)) !important;
+}
+
 [data-theme='rich-amber'] .product-stage {
   background-color: rgb(var(--surface-rgb));
 }
