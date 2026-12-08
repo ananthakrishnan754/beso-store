@@ -96,7 +96,7 @@ export default function ProductDetailPage({
         <div className="max-w-7xl mx-auto px-6 md:px-12 h-14 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <span className="font-extrabold text-sm tracking-tight text-ink line-clamp-1">{product.name}</span>
-            <span className="hidden sm:inline-block px-2.5 py-0.5 bg-accent/10 border border-accent/20 rounded-full text-[9px] font-bold text-accent uppercase tracking-widest">
+            <span className="hidden sm:inline-block px-2.5 py-0.5 bg-accent border border-accent/20 rounded-full text-[9px] font-bold text-white uppercase tracking-widest">
               {product.subcategory.replace(/-/g, ' ')}
             </span>
           </div>

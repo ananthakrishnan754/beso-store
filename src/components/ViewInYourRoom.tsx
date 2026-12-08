@@ -109,7 +109,7 @@ export function ViewInYourRoom({
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-line/10 shrink-0 bg-surface">
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-8 h-8 rounded-full bg-accent/15 text-accent flex items-center justify-center shrink-0">{arIcon()}</span>
+                <span className="w-8 h-8 rounded-full bg-accent text-white flex items-center justify-center shrink-0">{arIcon()}</span>
                 <div className="min-w-0">
                   <div className="text-sm font-bold text-ink truncate">{productName}</div>
                   <div className="text-[10px] text-ink/50 uppercase tracking-wider font-medium">

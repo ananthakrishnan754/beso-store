@@ -161,7 +161,7 @@ export function ProductReviewsSection({
 
       {/* ─── Success Notification ─── */}
       {successMsg && (
-        <div className="p-4 rounded-2xl bg-accent/15 border border-accent/30 text-accent flex items-center justify-between text-sm animate-fade-in">
+        <div className="p-4 rounded-2xl bg-accent border border-accent/30 text-white flex items-center justify-between text-sm animate-fade-in">
           <div className="flex items-center gap-3">
             <span className="w-6 h-6 rounded-full bg-accent text-onAccent flex items-center justify-center text-xs font-bold">
               ✓
@@ -305,7 +305,7 @@ export function ProductReviewsSection({
             Based on {reviewsList.length} verified customer reviews
           </p>
           <div className="pt-2">
-            <span className="inline-block px-3 py-1 rounded-full bg-accent/15 text-accent font-bold text-[10px] tracking-wider uppercase border border-accent/25">
+            <span className="inline-block px-3 py-1 rounded-full bg-accent text-white font-bold text-[10px] tracking-wider uppercase border border-accent/25">
               96% Recommended by Buyers
             </span>
           </div>
@@ -382,7 +382,7 @@ export function ProductReviewsSection({
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-accent/15 text-accent font-bold text-xs flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-full bg-accent text-white font-bold text-xs flex items-center justify-center">
                           {rev.name.charAt(0)}
                         </div>
                         <div>
@@ -405,7 +405,7 @@ export function ProductReviewsSection({
                     <div className="flex items-center gap-2">
                       <h5 className="font-bold text-sm text-ink">{rev.title}</h5>
                       {rev.verified && (
-                        <span className="px-2 py-0.5 rounded-full bg-accent/15 text-accent text-[10px] font-bold border border-accent/25">
+                        <span className="px-2 py-0.5 rounded-full bg-accent text-white text-[10px] font-bold border border-accent/25">
                           ✓ Verified Buyer
                         </span>
                       )}

@@ -256,7 +256,7 @@ export function ShoppableRoomHotspots() {
                     >
                       {/* Top Pill / Rating row */}
                       <div className="flex items-center justify-between mb-2.5">
-                        <span className="text-[9px] font-extrabold text-accent uppercase tracking-wider bg-accent/15 px-2 py-0.5 rounded-full">
+                        <span className="text-[9px] font-extrabold text-white uppercase tracking-wider bg-accent px-2 py-0.5 rounded-full">
                           {product.subcategory.replace(/-/g, ' ')}
                         </span>
                         <span className="text-[10px] text-amber-400 font-bold flex items-center gap-1">

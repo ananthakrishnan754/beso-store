@@ -325,7 +325,7 @@ export function CartDrawer() {
             <h2 className="font-display font-bold text-base text-ink tracking-tight">
               {drawerMode === 'added-confirmation' ? 'Added to Bag' : 'Your Shopping Bag'}
             </h2>
-            <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-accent/15 text-accent font-bold border border-accent/20">
+            <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-accent text-white font-bold border border-accent/20">
               {cartCount} {cartCount === 1 ? 'item' : 'items'}
             </span>
           </div>

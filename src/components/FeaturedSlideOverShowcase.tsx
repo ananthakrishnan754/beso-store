@@ -539,7 +539,7 @@ const SlideContent = React.memo(function SlideContent({
                 onClick={() => toggleCompare(slide.id)}
                 className={`h-11 px-4 rounded-full border backdrop-blur-md transition-all inline-flex items-center justify-center gap-2 text-xs font-bold shadow-sm ${
                   comparing
-                    ? 'bg-accent/25 border-accent text-accent'
+                    ? 'bg-accent border-accent text-white'
                     : 'bg-white/55 dark:bg-white/10 border-white/80 dark:border-white/20 text-ink/60 hover:text-ink hover:bg-white/75'
                 }`}
                 title={comparing ? 'Comparing' : 'Compare'}

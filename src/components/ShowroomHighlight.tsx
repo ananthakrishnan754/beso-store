@@ -56,7 +56,7 @@ export function ShowroomHighlight() {
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <h4 className="font-extrabold text-sm text-ink">Hyderabad Flagship Showroom</h4>
-                  <span className="px-2.5 py-0.5 rounded-full bg-accent/15 text-accent text-[10px] font-bold border border-accent/25 shadow-[0_0_10px_rgb(var(--accent-rgb)/0.2)]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-accent text-white text-[10px] font-bold border border-accent/25 shadow-[0_0_10px_rgb(var(--accent-rgb)/0.2)]">
                     Primary Showroom
                   </span>
                 </div>

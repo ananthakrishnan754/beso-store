@@ -397,7 +397,7 @@ export default function ComparePage() {
                   {sortedSelected.map((p) => (
                     <th key={p.id} className="text-left px-5 pt-6 pb-5 min-w-[220px] align-top relative">
                       {recommended?.id === p.id && (
-                        <span className="inline-block mb-2 px-2.5 py-0.5 rounded-full bg-accent/15 text-accent text-[10px] font-black uppercase tracking-wider border border-accent/25 shadow-sm">
+                        <span className="inline-block mb-2 px-2.5 py-0.5 rounded-full bg-accent text-white text-[10px] font-black uppercase tracking-wider border border-accent/25 shadow-sm">
                           ★ Best Rated
                         </span>
                       )}
