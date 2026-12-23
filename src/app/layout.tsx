@@ -29,11 +29,11 @@ const themeModes: Record<ThemeId, string> = THEMES.reduce(
 
 export const metadata: Metadata = {
   title: {
-    default: 'BESO Furniture — Premium Office & Home Furniture',
+    default: 'BESO Furniture — Office & Home Furniture',
     template: '%s | BESO Furniture',
   },
   description:
-    'Premium furniture for modern offices and homes. Ergonomic chairs, desks, gaming setups and more. Crafted for comfort, designed for style.',
+    'Office and home furniture, including chairs, desks and executive furniture.',
   keywords: [
     'office furniture',
     'ergonomic chair',
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'BESO Furniture',
     description:
-      'Premium furniture for modern offices and homes. Crafted for comfort, designed for style.',
+      'Office and home furniture from BESO in Hyderabad.',
     type: 'website',
     locale: 'en_IN',
     siteName: 'BESO Furniture',
@@ -63,7 +63,7 @@ export default function RootLayout({
       <head>
         <meta
           name="theme-color"
-          content="#060504"
+          content="#0B0B0B"
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -77,7 +77,7 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var k='beso-theme';var theme=localStorage.getItem(k)||'dark-obsidian-oak';var isLight=theme==='oak-clean-modern'||theme==='ivory-minimal'||theme==='nordic-white'||theme==='walnut-midcentury'||theme==='coastal-breeze';var mode=isLight?'light':'dark';var themeColor=theme==='rich-amber'?'#140C07':(isLight?'#f5eee3':'#060504');var root=document.documentElement;root.setAttribute('data-theme',theme);root.style.colorScheme=mode;root.className=mode;var meta=document.querySelector('meta[name="theme-color"]');if(meta){meta.setAttribute('content',themeColor);}}catch(e){document.documentElement.setAttribute('data-theme','dark-obsidian-oak');document.documentElement.className='dark';}})();`,
+            __html: `(function(){try{var k='beso-theme';var theme=localStorage.getItem(k)||'dark-obsidian-oak';var isLight=theme==='oak-clean-modern'||theme==='ivory-minimal'||theme==='nordic-white'||theme==='walnut-midcentury'||theme==='coastal-breeze';var mode=isLight?'light':'dark';var themeColor=theme==='rich-amber'?'#0D0D0D':(isLight?'#f5eee3':'#0B0B0B');var root=document.documentElement;root.setAttribute('data-theme',theme);root.style.colorScheme=mode;root.className=mode;var meta=document.querySelector('meta[name="theme-color"]');if(meta){meta.setAttribute('content',themeColor);}}catch(e){document.documentElement.setAttribute('data-theme','dark-obsidian-oak');document.documentElement.className='dark';}})();`,
           }}
         />
       </head>

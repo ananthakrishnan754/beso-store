@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { AboutView } from '@/components/AboutView';
 
 export const metadata: Metadata = {
-  title: 'About BESO — Architectural Ergonomics & Scandinavian Craftsmanship',
+  title: 'About BESO Furniture',
   description:
-    'Learn about BESO Furniture — since 2019, delivering contract-grade ergonomic engineering, Scandinavian blonde oak joinery, and BIFMA certified executive furniture from Hyderabad, India.',
+    'Learn about BESO Furniture and our showroom in Hyderabad.',
 };
 
 export default function AboutPage() {

@@ -3,12 +3,15 @@
 import React from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
-import products from '@/data/products.json';
+import {getCatalogProducts} from '@/lib/catalog';
+
+const ALL_CATALOG = getCatalogProducts();
 
 interface ProductRecommendationsProps {
   currentProductId: number;
   category: string;
   subcategory: string;
+  products?: any[];
 }
 
 function formatPrice(amount: number) {
@@ -21,16 +24,18 @@ function formatPrice(amount: number) {
 
 function assetUrl(p?: string): string {
   if (!p) return '/assets/images/products/executive-chair-01.jpg';
-  return p.startsWith('/') ? p : `/${p}`;
+  if (p.startsWith('http://') || p.startsWith('https://') || p.startsWith('/')) return p;
+  return `/${p}`;
 }
 
 export function ProductRecommendations({
   currentProductId,
   category,
   subcategory,
+  products,
 }: ProductRecommendationsProps) {
   const { addToCart } = useCart();
-  const all = products as any[];
+  const all = products && products.length > 0 ? products : ALL_CATALOG;
 
   // 1. Similar Products (same subcategory or category) - Myntra style
   const similarProducts = React.useMemo(() => {
@@ -93,7 +98,7 @@ export function ProductRecommendations({
                 className="group relative rounded-2xl bg-surface border border-line/8 overflow-hidden hover:border-line/20 hover:shadow-card-hover transition-all flex flex-col"
               >
                 {/* Image */}
-                <div className="relative aspect-square bg-[#F4EFE6] overflow-hidden flex items-center justify-center">
+                <div className="relative aspect-square bg-surface overflow-hidden flex items-center justify-center">
                   <Link href={`/products/${p.slug}`} className="absolute inset-0">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -183,7 +188,7 @@ export function ProductRecommendations({
                 className="group rounded-2xl bg-gradient-to-b from-surface to-surfaceSubtle border border-line/8 hover:border-accent/30 transition-all p-4 flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-square rounded-xl bg-[#F4EFE6] overflow-hidden mb-3">
+                  <div className="relative aspect-square rounded-xl bg-surface overflow-hidden mb-3">
                     <Link href={`/products/${item.slug}`}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img

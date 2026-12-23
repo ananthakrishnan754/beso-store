@@ -16,7 +16,8 @@ function formatPrice(amount: number) {
 
 function assetUrl(p?: string): string {
   if (!p) return '/assets/images/products/executive-chair-01.jpg';
-  return p.startsWith('/') ? p : `/${p}`;
+  if (p.startsWith('http://') || p.startsWith('https://') || p.startsWith('/')) return p;
+  return `/${p}`;
 }
 
 export default function CheckoutPage() {
@@ -67,7 +68,7 @@ export default function CheckoutPage() {
   if (cart.length === 0) {
     return (
       <section className="max-w-3xl mx-auto px-6 md:px-12 py-20 text-center">
-        <div className="w-20 h-20 mx-auto rounded-3xl border border-white/80 dark:border-white/15 bg-white/70 dark:bg-[#1A120B]/80 backdrop-blur-xl flex items-center justify-center text-3xl shadow-sm mb-6">
+        <div className="w-20 h-20 mx-auto rounded-3xl border border-white/80 dark:border-white/15 bg-white/70 dark:bg-surface/80 backdrop-blur-xl flex items-center justify-center text-3xl shadow-sm mb-6">
           🛍️
         </div>
         <h1 className="text-3xl font-bold text-ink mb-3">Your bag is empty</h1>
@@ -76,7 +77,7 @@ export default function CheckoutPage() {
         </p>
         <Link
           href="/products"
-          className="inline-block px-8 py-3.5 rounded-full bg-accent hover:bg-accent-2 text-white text-xs font-extrabold uppercase tracking-widest shadow-lg shadow-accent/25 transition-all hover:scale-105 active:scale-95"
+          className="inline-block px-8 py-3.5 rounded-full bg-accent hover:bg-accent-2 text-white dark:bg-ink dark:hover:bg-ink/90 dark:text-app dark:shadow-none text-xs font-extrabold uppercase tracking-widest shadow-lg shadow-accent/25 transition-all hover:scale-105 active:scale-95"
         >
           Browse Products →
         </Link>
@@ -108,7 +109,7 @@ export default function CheckoutPage() {
           <div className="space-y-3">
             {cart.map((item) => (
               <div key={item.id} className="flex items-center gap-3.5">
-                <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#F5EFE6] dark:bg-[#140D08] shrink-0">
+                <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#F5EFE6] dark:bg-surfaceSubtle shrink-0">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={assetUrl(item.image)}
@@ -277,7 +278,7 @@ export default function CheckoutPage() {
                   the Storefront API is connected. */}
               <button
                 type="submit"
-                className="w-full py-4 rounded-full bg-accent hover:bg-accent-2 text-white text-xs font-extrabold uppercase tracking-widest shadow-lg shadow-accent/25 transition-all hover:scale-[1.01] active:scale-[0.98]"
+                className="w-full py-4 rounded-full bg-accent hover:bg-accent-2 text-white dark:bg-ink dark:hover:bg-ink/90 dark:text-app dark:shadow-none text-xs font-extrabold uppercase tracking-widest shadow-lg shadow-accent/25 transition-all hover:scale-[1.01] active:scale-[0.98]"
               >
                 Place Order →
               </button>

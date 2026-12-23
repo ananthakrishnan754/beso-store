@@ -17,9 +17,9 @@ const THEME_CYCLE = ['dark-obsidian-oak', 'oak-clean-modern', 'rich-amber'] as c
 type CycleTheme = (typeof THEME_CYCLE)[number];
 
 const THEME_META: Record<CycleTheme, {label: string; color: string; mode: 'dark' | 'light'}> = {
-  'dark-obsidian-oak': {label: 'Black', color: '#060504', mode: 'dark'},
+  'dark-obsidian-oak': {label: 'Black', color: '#0B0B0B', mode: 'dark'},
   'oak-clean-modern': {label: 'White', color: '#f5eee3', mode: 'light'},
-  'rich-amber': {label: 'Amber', color: '#140C07', mode: 'dark'},
+  'rich-amber': {label: 'Amber', color: '#0D0D0D', mode: 'dark'},
 };
 
 export function Header() {
@@ -63,7 +63,7 @@ export function Header() {
   return (
     <>
       {/* ─── Top Location Announcement Bar ─── */}
-      <aside aria-label="Flagship Showroom location" className="fixed top-0 inset-x-0 z-50 bg-[#140D08] dark:bg-[#080503] text-white/95 h-7 flex items-center justify-center px-4 text-[11px] font-medium tracking-wide shadow-sm border-b border-white/10 backdrop-blur-md">
+      <aside aria-label="Flagship Showroom location" className="fixed top-0 inset-x-0 z-50 bg-[#140D08] dark:bg-app text-white/95 h-7 flex items-center justify-center px-4 text-[11px] font-medium tracking-wide shadow-sm border-b border-white/10 backdrop-blur-md">
         <div className="max-w-7xl w-full flex items-center justify-between text-white/95">
           <div className="flex items-center gap-2 truncate text-white/95">
             <span className="w-2 h-2 rounded-full bg-accent animate-pulse shrink-0 ring-2 ring-accent/30 shadow-[0_0_8px_rgb(var(--accent-rgb))]" />
@@ -148,7 +148,7 @@ export function Header() {
                 </svg>
               ) : (
                 /* Amber theme icon (next: black theme) */
-                <svg className="w-4 h-4 text-[#FC8715]" viewBox="0 0 24 24" fill="currentColor">
+                <svg className="w-4 h-4 text-accent accent-icon" viewBox="0 0 24 24" fill="currentColor">
                   <circle cx="12" cy="12" r="7" />
                 </svg>
               )}
@@ -194,7 +194,7 @@ export function Header() {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <nav className="absolute top-[4.75rem] left-4 right-4 rounded-3xl border border-white/80 dark:border-white/15 bg-white/90 dark:bg-[#160E09]/95 backdrop-blur-2xl shadow-2xl p-6 flex flex-col gap-4">
+          <nav className="absolute top-[4.75rem] left-4 right-4 rounded-3xl border border-white/80 dark:border-white/15 bg-white/90 dark:bg-surfaceSubtle/95 backdrop-blur-2xl shadow-2xl p-6 flex flex-col gap-4">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.label}

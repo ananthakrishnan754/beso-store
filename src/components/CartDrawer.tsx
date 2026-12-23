@@ -15,7 +15,8 @@ function formatPrice(amount: number) {
 
 function assetUrl(p?: string): string {
   if (!p) return '/assets/images/products/executive-chair-01.jpg';
-  return p.startsWith('/') ? p : `/${p}`;
+  if (p.startsWith('http://') || p.startsWith('https://') || p.startsWith('/')) return p;
+  return `/${p}`;
 }
 
 // ─── Module 1: Cart Item Card ────────────────────────────────────────────────
@@ -35,8 +36,8 @@ interface CartItemCardProps {
 
 export function CartItemCard({ item, onUpdateQuantity, onRemove, onClose }: CartItemCardProps) {
   return (
-    <div className="group relative flex gap-3.5 p-3.5 rounded-2xl border border-white/80 dark:border-white/10 bg-white/80 dark:bg-[#1D140D]/85 backdrop-blur-xl shadow-[0_8px_20px_rgba(0,0,0,0.04),_inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_8px_20px_rgba(0,0,0,0.35),_inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-accent/40 transition-all duration-200">
-      <div className="w-20 h-20 rounded-xl bg-[#F5EFE6] dark:bg-[#140D08] overflow-hidden shrink-0 flex items-center justify-center border border-white/60 dark:border-white/5">
+    <div className="group relative flex gap-3.5 p-3.5 rounded-2xl border border-white/80 dark:border-white/10 bg-white/80 dark:bg-surface/85 backdrop-blur-xl shadow-[0_8px_20px_rgba(0,0,0,0.04),_inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_8px_20px_rgba(0,0,0,0.35),_inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-accent/40 transition-all duration-200">
+      <div className="w-20 h-20 rounded-xl bg-[#F5EFE6] dark:bg-surfaceSubtle overflow-hidden shrink-0 flex items-center justify-center border border-white/60 dark:border-white/5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={assetUrl(item.image)}
@@ -70,7 +71,7 @@ export function CartItemCard({ item, onUpdateQuantity, onRemove, onClose }: Cart
         </div>
 
         <div className="flex items-center justify-between pt-2">
-          <div className="flex items-center rounded-xl overflow-hidden border border-white/80 dark:border-white/10 bg-white/90 dark:bg-[#120B07] shadow-sm">
+          <div className="flex items-center rounded-xl overflow-hidden border border-white/80 dark:border-white/10 bg-white/90 dark:bg-app shadow-sm">
             <button
               onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}
               className="w-7 h-7 flex items-center justify-center text-xs font-bold text-ink/65 hover:text-ink hover:bg-ink/5 active:scale-95 transition-all"
@@ -124,10 +125,10 @@ export function CartRecommendations({ recommendations, onAddToCart, onClose }: C
         {recommendations.map((rec) => (
           <div
             key={rec.id}
-            className="flex items-center justify-between gap-3 p-2.5 rounded-2xl border border-white/70 dark:border-white/10 bg-white/60 dark:bg-[#1A120B]/60 backdrop-blur-md hover:border-accent/40 transition-all group"
+            className="flex items-center justify-between gap-3 p-2.5 rounded-2xl border border-white/70 dark:border-white/10 bg-white/60 dark:bg-surface/60 backdrop-blur-md hover:border-accent/40 transition-all group"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-12 h-12 rounded-xl bg-[#F5EFE6] dark:bg-[#140D08] overflow-hidden shrink-0">
+              <div className="w-12 h-12 rounded-xl bg-[#F5EFE6] dark:bg-surfaceSubtle overflow-hidden shrink-0">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={assetUrl(rec.image)}
@@ -176,7 +177,7 @@ interface CartSummaryModuleProps {
 
 export function CartSummaryModule({ subtotal, checkoutHref, onClose }: CartSummaryModuleProps) {
   return (
-    <div className="p-4 sm:p-5 border-t border-white/70 dark:border-white/10 bg-white/75 dark:bg-[#160E09]/90 backdrop-blur-2xl space-y-3.5">
+    <div className="p-4 sm:p-5 border-t border-white/70 dark:border-white/10 bg-white/75 dark:bg-surfaceSubtle/90 backdrop-blur-2xl space-y-3.5">
       <div className="space-y-2 p-3.5 rounded-2xl bg-white/60 dark:bg-white/5 border border-white/80 dark:border-white/10">
         <div className="flex items-center justify-between text-xs text-ink/75">
           <span>Shipping</span>
@@ -192,14 +193,14 @@ export function CartSummaryModule({ subtotal, checkoutHref, onClose }: CartSumma
           </span>
         </div>
         <p className="text-[10px] text-ink/50 leading-tight">
-          Contract-grade packaging. On-site white-glove assembly scheduled upon delivery.
+          Contact us to arrange delivery and assembly.
         </p>
       </div>
 
       <Link
         href="/checkout"
         onClick={onClose}
-        className="w-full py-3.5 px-4 rounded-full bg-accent hover:bg-accent-2 text-white text-xs font-extrabold uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2 shadow-lg shadow-accent/25 hover:scale-[1.01] active:scale-[0.98]"
+        className="w-full py-3.5 px-4 rounded-full bg-accent hover:bg-accent-2 text-white dark:bg-ink dark:hover:bg-ink/90 dark:text-app dark:shadow-none text-xs font-extrabold uppercase tracking-wider transition-all text-center flex items-center justify-center gap-2 shadow-lg shadow-accent/25 hover:scale-[1.01] active:scale-[0.98]"
       >
         <span>Place Order</span>
         <span>→</span>
@@ -230,7 +231,7 @@ export function CartSummaryModule({ subtotal, checkoutHref, onClose }: CartSumma
 export function EmptyCartState({ onClose }: { onClose: () => void }) {
   return (
     <div className="text-center py-14 px-6 space-y-4 my-auto">
-      <div className="w-20 h-20 mx-auto rounded-3xl border border-white/80 dark:border-white/15 bg-white/70 dark:bg-[#1A120B]/80 backdrop-blur-xl flex items-center justify-center text-3xl shadow-sm">
+      <div className="w-20 h-20 mx-auto rounded-3xl border border-white/80 dark:border-white/15 bg-white/70 dark:bg-surface/80 backdrop-blur-xl flex items-center justify-center text-3xl shadow-sm">
         🛍️
       </div>
       <div className="space-y-1">
@@ -311,9 +312,9 @@ export function CartDrawer() {
       />
 
       {/* ─── Floating Modular Card Container ─── */}
-      <div className="relative pointer-events-auto w-full max-w-md h-full rounded-[2rem] sm:rounded-[2.5rem] border border-white/85 dark:border-white/15 bg-white/90 dark:bg-[#140D08]/95 backdrop-blur-3xl shadow-[0_28px_80px_rgba(79,49,20,0.18),_inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[0_32px_90px_rgba(0,0,0,0.85),_inset_0_1px_0_rgba(255,255,255,0.14)] flex flex-col z-10 overflow-hidden animate-fade-in">
+      <div className="relative pointer-events-auto w-full max-w-md h-full rounded-[2rem] sm:rounded-[2.5rem] border border-white/85 dark:border-white/15 bg-white/90 dark:bg-surfaceSubtle/95 backdrop-blur-3xl shadow-[0_28px_80px_rgba(79,49,20,0.18),_inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[0_32px_90px_rgba(0,0,0,0.85),_inset_0_1px_0_rgba(255,255,255,0.14)] flex flex-col z-10 overflow-hidden animate-fade-in">
         {/* Module Header Card */}
-        <div className="p-4 sm:p-5 border-b border-white/70 dark:border-white/10 flex items-center justify-between bg-white/70 dark:bg-[#18100B]/80 backdrop-blur-xl">
+        <div className="p-4 sm:p-5 border-b border-white/70 dark:border-white/10 flex items-center justify-between bg-white/70 dark:bg-surface/80 backdrop-blur-xl">
           <div className="flex items-center gap-2.5">
             {drawerMode === 'added-confirmation' ? (
               <span className="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center text-xs font-black shadow-sm">

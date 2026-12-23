@@ -48,7 +48,9 @@ export function ProductMeasurements({
 
   // Fallback image if not provided
   const displayImage = productImage
-    ? (productImage.startsWith('/') ? productImage : `/${productImage}`)
+    ? (productImage.startsWith('/') || productImage.startsWith('http://') || productImage.startsWith('https://')
+        ? productImage
+        : `/${productImage}`)
     : isTable
     ? '/assets/images/products/executive-table-01.jpg'
     : '/assets/images/products/executive-chair-07.jpg';
@@ -61,7 +63,7 @@ export function ProductMeasurements({
           <div>
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold text-accent uppercase tracking-widest">
-                Technical Blueprint · Ergonomics
+                Dimensions
               </span>
 
               {/* Unit Toggle */}
@@ -88,18 +90,18 @@ export function ProductMeasurements({
             </div>
 
             <h2 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-              A Closer Look
+              Product measurements
             </h2>
           </div>
 
           <p className="text-ink/65 text-sm sm:text-base leading-relaxed">
             {isTable ? (
               <>
-                A modular executive workstation system in natural light oak finish with integrated plug-and-play wire management. Set up your executive workspace with precision engineering, solid timber worktops, and heavy-duty cold-rolled steel understructure.
+                Check the listed table dimensions against the space available in your room.
               </>
             ) : (
               <>
-                An executive ergonomic task seating system with calibrated synchro-tilt, active lumbar compression, and pneumatic gas-lift stroke. Engineered to support natural spinal alignment throughout continuous 12+ hour executive sessions.
+                Check the listed chair dimensions against your available workspace.
               </>
             )}
           </p>
@@ -113,7 +115,7 @@ export function ProductMeasurements({
               <div className="text-base sm:text-lg font-black text-ink">
                 {heightDisplay}
               </div>
-              <span className="text-[10px] text-ink/45">Ground to apex</span>
+              <span className="text-[10px] text-ink/45">Overall height</span>
             </div>
 
             <div className="p-3.5 rounded-2xl bg-surfaceSubtle border border-line/8 space-y-1">
@@ -145,7 +147,7 @@ export function ProductMeasurements({
 
         {/* Right Column: Isometric Product View with CAD Extension Lines (Exact Boss's Cabin Look) */}
         <div className="lg:col-span-7 flex justify-center">
-          <div className="relative w-full max-w-[620px] aspect-[4/3] rounded-3xl bg-white dark:bg-[#191919] border border-line/10 p-6 sm:p-10 flex items-center justify-center shadow-lg select-none overflow-hidden">
+          <div className="relative w-full max-w-[620px] aspect-[4/3] rounded-3xl bg-surface border border-line/10 p-6 sm:p-10 flex items-center justify-center shadow-lg select-none overflow-hidden">
             {/* Subtle background drafting grid */}
             <div
               className="absolute inset-0 opacity-40 pointer-events-none"

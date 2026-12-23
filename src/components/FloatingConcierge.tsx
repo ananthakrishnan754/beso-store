@@ -27,7 +27,7 @@ export function FloatingConcierge() {
         {/* Tooltip on Hover (Desktop) */}
         <div
           role="tooltip"
-          className="hidden md:flex items-center gap-2 mr-3 px-3.5 py-1.5 rounded-full bg-[#18110B]/90 dark:bg-[#18110B]/95 text-[#FAF6F0] text-[11px] font-medium tracking-wide shadow-xl border border-white/15 backdrop-blur-xl opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap"
+          className="hidden md:flex items-center gap-2 mr-3 px-3.5 py-1.5 rounded-full bg-[#18110B]/90 dark:bg-surface/95 text-[#FAF6F0] text-[11px] font-medium tracking-wide shadow-xl border border-white/15 backdrop-blur-xl opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-accent" />
           <span>Flagship Showroom · Abids, Hyderabad</span>
@@ -39,7 +39,7 @@ export function FloatingConcierge() {
           rel="noopener noreferrer"
           onMouseEnter={() => setActiveTooltip('map')}
           onMouseLeave={() => setActiveTooltip(null)}
-          className="relative flex items-center gap-2.5 h-11 sm:h-12 px-3.5 sm:px-4 rounded-full bg-white/80 dark:bg-[#1C130C]/85 text-ink hover:text-accent border border-white/90 dark:border-white/15 backdrop-blur-xl shadow-[0_12px_28px_rgba(0,0,0,0.12)] dark:shadow-[0_14px_32px_rgba(0,0,0,0.55)] hover:-translate-y-0.5 hover:shadow-2xl transition-all duration-200 active:scale-95 group/btn"
+          className="relative flex items-center gap-2.5 h-11 sm:h-12 px-3.5 sm:px-4 rounded-full bg-white/80 dark:bg-surface/85 text-ink hover:text-accent border border-white/90 dark:border-white/15 backdrop-blur-xl shadow-[0_12px_28px_rgba(0,0,0,0.12)] dark:shadow-[0_14px_32px_rgba(0,0,0,0.55)] hover:-translate-y-0.5 hover:shadow-2xl transition-all duration-200 active:scale-95 group/btn"
           aria-label="Get Directions to BESO Flagship Showroom in Abids Hyderabad"
         >
           {/* Compass / Location Pin SVG */}
@@ -67,7 +67,7 @@ export function FloatingConcierge() {
         {/* Tooltip on Hover (Desktop) */}
         <div
           role="tooltip"
-          className="hidden md:flex items-center gap-2 mr-3 px-3.5 py-1.5 rounded-full bg-[#18110B]/90 dark:bg-[#18110B]/95 text-[#FAF6F0] text-[11px] font-medium tracking-wide shadow-xl border border-white/15 backdrop-blur-xl opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap"
+          className="hidden md:flex items-center gap-2 mr-3 px-3.5 py-1.5 rounded-full bg-[#18110B]/90 dark:bg-surface/95 text-[#FAF6F0] text-[11px] font-medium tracking-wide shadow-xl border border-white/15 backdrop-blur-xl opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 pointer-events-none whitespace-nowrap"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]" />
           <span>Studio Concierge · Typical reply in 5 mins</span>

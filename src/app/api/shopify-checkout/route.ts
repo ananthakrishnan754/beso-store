@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
 import { NextRequest } from 'next/server';
+import {
+  SHOPIFY_API_VERSION,
+  getShopifyAdminToken,
+  shopifyAdminConfigured,
+  shopifyShopDomain,
+} from '@/lib/integrations/shopify-admin';
 
-const SHOP = process.env.SHOPIFY_SHOP || 'beso-furniture-dev.myshopify.com';
-const TOKEN = process.env.SHOPIFY_ADMIN_TOKEN;
 const STOREFRONT_URL = process.env.SHOPIFY_STOREFRONT_URL || '';
 const STOREFRONT_TOKEN = process.env.SHOPIFY_STOREFRONT_TOKEN || '';
 
@@ -22,7 +26,7 @@ export async function POST(req: NextRequest) {
 
   // 1) Resolve the variant id via Admin GraphQL (works with our token).
   let variantId: string | null = null;
-  if (TOKEN) {
+  if (shopifyAdminConfigured()) {
     const q = /* GraphQL */ `
       query {
         productVariants(first: 1, query: "sku:${String(sku).replace(/"/g, '')}") {
@@ -31,9 +35,9 @@ export async function POST(req: NextRequest) {
       }
     `;
     try {
-      const res = await fetch(`https://${SHOP}/admin/api/2025-01/graphql.json`, {
+      const res = await fetch(`https://${shopifyShopDomain()}/admin/api/${SHOPIFY_API_VERSION}/graphql.json`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': TOKEN },
+        headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': await getShopifyAdminToken() },
         body: JSON.stringify({ query: q }),
       });
       const d = await res.json();

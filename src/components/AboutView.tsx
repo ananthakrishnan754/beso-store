@@ -1,50 +1,58 @@
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { useVisibleMotion } from './useVisibleMotion';
 
 const MILESTONES = [
   {
     year: '2019',
-    title: 'Bespoke Joinery Studio Founded',
-    desc: 'Started as a boutique architectural woodworking studio in Hyderabad, handcrafting custom teak and oak boardroom tables for premier law firms and architect chambers.',
+    title: 'BESO founded',
+    desc: 'BESO began in Hyderabad in 2019.',
   },
   {
     year: '2021',
-    title: 'Ergonomic Engineering & BIFMA Standards',
-    desc: 'Established our in-house testing facility and partnered with leading orthopedic ergonomics consultants to engineer calibrated mesh and synchronous recline mechanisms.',
+    title: 'Office seating',
+    desc: 'The furniture collection expanded to include office seating.',
   },
   {
     year: '2022',
-    title: 'The FlexRise Smart Desking Innovation',
-    desc: 'Launched India’s premier dual-motor standing desk system with anti-collision gyros and whisper-quiet (<45 dB) lifting columns for high-growth tech founders.',
+    title: 'Height-adjustable desks',
+    desc: 'The FlexRise range introduced height-adjustable desks.',
   },
   {
     year: '2023',
-    title: 'Abids Hyderabad Flagship Centre',
-    desc: 'Inaugurated our premier 2-floor experience centre in Hyderabad, allowing architects and founders to test 40+ configured chairs and live sit-stand workstations.',
+    title: 'Abids showroom',
+    desc: 'Customers can explore furniture in person at the Abids showroom.',
   },
   {
     year: 'Today',
-    title: 'Trusted by 10,000+ Visionary Workplaces',
-    desc: 'Partnered with prominent Indian enterprises, startups (Ather, Zerodha, etc.), and private founder suites delivering contract-grade ergonomic performance nationwide.',
+    title: 'BESO today',
+    desc: 'BESO offers office and home furniture with a showroom and warehouse in Hyderabad.',
   },
 ];
 
 export function AboutView() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [playPreference, setPlayPreference] = useState<boolean | null>(null);
+  const canPlay = useVisibleMotion(videoRef, playPreference === true);
   const [isMuted, setIsMuted] = useState(true);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (canPlay && playPreference !== false) video.play().catch(() => {});
+    else video.pause();
+    return () => video.pause();
+  }, [canPlay, playPreference]);
+
   const togglePlay = () => {
-    if (!videoRef.current) return;
-    if (isPlaying) {
-      videoRef.current.pause();
-      setIsPlaying(false);
-    } else {
-      videoRef.current.play().catch(() => {});
-      setIsPlaying(true);
-    }
+    const video = videoRef.current;
+    if (!video) return;
+    setPlayPreference(!isPlaying);
+    if (isPlaying) video.pause();
+    else video.play().catch(() => {});
   };
 
   const toggleMute = () => {
@@ -70,19 +78,19 @@ export function AboutView() {
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-accent shadow-[0_0_10px_#FF5500] animate-pulse" />
             <span className="text-xs font-['Poppins',sans-serif] font-bold text-accent tracking-[0.25em] uppercase">
-              Philosophy &amp; Atelier
+              About us
             </span>
           </div>
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.2rem] font-['Poppins',sans-serif] font-extrabold text-ink tracking-tight leading-[1.08]">
-            Furniture That Calibrates<br />
+            Furniture for everyday<br />
             <span className="text-accent drop-shadow-[0_4px_20px_rgba(0,0,0,0.85)]">
-              Body, Mind &amp; Space
+              work and living
             </span>
           </h1>
         </section>
 
         {/* ─── 2. Flagship Experience Centre & Video Walkthrough ─── */}
-        <section className="rounded-[2.2rem] sm:rounded-[2.8rem] border border-white/85 dark:border-white/15 bg-gradient-to-br from-white/85 via-white/65 to-[#FFF7EC]/50 dark:from-[#1F150D]/90 dark:via-[#170E08]/85 dark:to-[#0F0A06]/90 backdrop-blur-2xl p-6 sm:p-10 md:p-12 shadow-[0_28px_80px_rgba(79,49,20,0.13),_inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.6),_inset_0_1px_0_rgba(255,255,255,0.12)] space-y-8 relative overflow-hidden">
+        <section className="rounded-[2.2rem] sm:rounded-[2.8rem] border border-white/85 dark:border-white/15 bg-gradient-to-br from-white/85 via-white/65 to-[#FFF7EC]/50 dark:from-surface-2/90 dark:via-surfaceSubtle/85 dark:to-app/90 backdrop-blur-2xl p-6 sm:p-10 md:p-12 shadow-[0_28px_80px_rgba(79,49,20,0.13),_inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.6),_inset_0_1px_0_rgba(255,255,255,0.12)] space-y-8 relative overflow-hidden">
           {/* Specular glass reflection */}
           <div
             className="absolute inset-0 pointer-events-none rounded-[2.8rem]"
@@ -95,13 +103,13 @@ export function AboutView() {
           <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
               <span className="text-xs font-['Poppins',sans-serif] font-bold text-accent uppercase tracking-widest block mb-1">
-                Store &amp; Workshop Walkthrough
+                Showroom tour
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-['Poppins',sans-serif] font-bold text-ink tracking-tight">
-                Inside the BESO Experience Centre &amp; Craft Studio
+                Visit the BESO showroom
               </h2>
               <p className="text-xs sm:text-sm font-['Inter',sans-serif] text-ink/75 mt-1.5 max-w-2xl leading-relaxed">
-                Take a look inside our Abids Hyderabad flagship showroom and 12,000 sq ft centralized engineering facility. Designed to allow founders and architects to test real-scale ergonomic environments.
+                See our showroom in Abids, Hyderabad, and explore our furniture in person.
               </p>
             </div>
 
@@ -110,7 +118,7 @@ export function AboutView() {
                 href="https://maps.app.goo.gl/SvXdqnLb9Jdx9hBx8"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 rounded-full bg-accent hover:bg-[rgb(var(--accent-hover-rgb))] text-white text-xs font-['Poppins',sans-serif] font-bold uppercase tracking-wider hover:translate-y-[-2px] shadow-[0_10px_25px_rgba(255,85,0,0.35)] transition-all active:scale-95"
+                className="px-6 py-3 rounded-full bg-accent hover:bg-[rgb(var(--accent-hover-rgb))] text-white dark:bg-ink dark:hover:bg-ink/90 dark:text-app dark:shadow-none text-xs font-['Poppins',sans-serif] font-bold uppercase tracking-wider hover:translate-y-[-2px] shadow-[0_10px_25px_rgba(255,85,0,0.35)] transition-all active:scale-95"
               >
                 Get Directions ↗
               </a>
@@ -129,7 +137,10 @@ export function AboutView() {
               ref={videoRef}
               src="/assets/videos/showroom-tour-1.mp4"
               className="w-full h-full object-cover"
-              autoPlay
+              preload="none"
+              poster="/assets/images/editorial-workspace.jpg"
+              onPlay={() => setIsPlaying(true)}
+              onPause={() => setIsPlaying(false)}
               loop
               muted
               playsInline
@@ -141,7 +152,7 @@ export function AboutView() {
             {/* Video Overlay Top Badge */}
             <div className="absolute top-4 left-4 z-20 flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-xl border border-white/20 text-white/95 text-[11px] font-['Inter',sans-serif] font-medium tracking-wide shadow-lg">
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse shadow-[0_0_10px_#FF5500]" />
-              <span>Live Showroom Feed · Abids, Hyderabad</span>
+              <span>Showroom tour · Abids, Hyderabad</span>
             </div>
 
             {/* Video Controls Pill */}
@@ -187,32 +198,32 @@ export function AboutView() {
 
           {/* Showroom Specs Row */}
           <div className="relative z-10 grid sm:grid-cols-3 gap-4 pt-4 border-t border-white/60 dark:border-white/10 text-xs text-ink/75">
-            <div className="p-4 rounded-2xl bg-white/60 dark:bg-[#1A120B]/70 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-sm transition-all hover:bg-white/80 dark:hover:bg-[#20150D]/80 hover:border-accent/30">
+            <div className="p-4 rounded-2xl bg-white/60 dark:bg-surface/70 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-sm transition-all hover:bg-white/80 dark:hover:bg-surface-2/80 hover:border-accent/30">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="font-['Poppins',sans-serif] font-bold text-ink text-sm">Showroom Testing Bay</span>
+                <span className="font-['Poppins',sans-serif] font-bold text-ink text-sm">Try the furniture</span>
                 <span className="font-['Poppins',sans-serif] text-[11px] text-accent font-bold tracking-wider">01</span>
               </div>
-              <span className="font-['Inter',sans-serif] text-ink/70 leading-relaxed">Test 40+ configured ergonomic chairs, dual-motor desks, and material swatches in person.</span>
+              <span className="font-['Inter',sans-serif] text-ink/70 leading-relaxed">Compare chairs, desks and finishes in person.</span>
             </div>
-            <div className="p-4 rounded-2xl bg-white/60 dark:bg-[#1A120B]/70 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-sm transition-all hover:bg-white/80 dark:hover:bg-[#20150D]/80 hover:border-accent/30">
+            <div className="p-4 rounded-2xl bg-white/60 dark:bg-surface/70 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-sm transition-all hover:bg-white/80 dark:hover:bg-surface-2/80 hover:border-accent/30">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="font-['Poppins',sans-serif] font-bold text-ink text-sm">Ergonomic Specialists</span>
+                <span className="font-['Poppins',sans-serif] font-bold text-ink text-sm">Workspace consultation</span>
                 <span className="font-['Poppins',sans-serif] text-[11px] text-accent font-bold tracking-wider">02</span>
               </div>
-              <span className="font-['Inter',sans-serif] text-ink/70 leading-relaxed">Personalized posture consults and workspace planning with certified consultants.</span>
+              <span className="font-['Inter',sans-serif] text-ink/70 leading-relaxed">Speak with our team about your workspace and furniture requirements.</span>
             </div>
-            <div className="p-4 rounded-2xl bg-white/60 dark:bg-[#1A120B]/70 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-sm transition-all hover:bg-white/80 dark:hover:bg-[#20150D]/80 hover:border-accent/30">
+            <div className="p-4 rounded-2xl bg-white/60 dark:bg-surface/70 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-sm transition-all hover:bg-white/80 dark:hover:bg-surface-2/80 hover:border-accent/30">
               <div className="flex items-center justify-between mb-1.5">
-                <span className="font-['Poppins',sans-serif] font-bold text-ink text-sm">Pan-India Dispatches</span>
+                <span className="font-['Poppins',sans-serif] font-bold text-ink text-sm">Delivery</span>
                 <span className="font-['Poppins',sans-serif] text-[11px] text-accent font-bold tracking-wider">03</span>
               </div>
-              <span className="font-['Inter',sans-serif] text-ink/70 leading-relaxed">Direct dispatches supported by our 12,000 sq ft centralized warehousing hub.</span>
+              <span className="font-['Inter',sans-serif] text-ink/70 leading-relaxed">Orders are supported by our Hyderabad warehouse.</span>
             </div>
           </div>
         </section>
 
         {/* ─── 3. Interactive Since-2019 Milestones Timeline ─── */}
-        <section className="rounded-[2.5rem] border border-white/85 dark:border-white/15 bg-gradient-to-br from-white/80 via-white/60 to-[#FFF7EC]/50 dark:from-[#1F150D]/90 dark:via-[#170E08]/85 dark:to-[#0F0A06]/90 backdrop-blur-2xl p-6 sm:p-10 md:p-12 shadow-[0_28px_80px_rgba(79,49,20,0.12),_inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.6),_inset_0_1px_0_rgba(255,255,255,0.12)] space-y-8 relative overflow-hidden">
+        <section className="rounded-[2.5rem] border border-white/85 dark:border-white/15 bg-gradient-to-br from-white/80 via-white/60 to-[#FFF7EC]/50 dark:from-surface-2/90 dark:via-surfaceSubtle/85 dark:to-app/90 backdrop-blur-2xl p-6 sm:p-10 md:p-12 shadow-[0_28px_80px_rgba(79,49,20,0.12),_inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.6),_inset_0_1px_0_rgba(255,255,255,0.12)] space-y-8 relative overflow-hidden">
           <div
             className="absolute -top-24 -left-24 w-72 h-72 pointer-events-none rounded-full blur-3xl opacity-20"
             style={{ background: 'radial-gradient(circle, rgb(var(--accent-rgb)), transparent 70%)' }}
@@ -223,7 +234,7 @@ export function AboutView() {
               Building Since 2019
             </span>
             <h2 className="text-2xl sm:text-4xl font-['Poppins',sans-serif] font-bold text-ink tracking-tight">
-              The Evolution of BESO Furniture
+              Our story
             </h2>
           </div>
 
@@ -231,7 +242,7 @@ export function AboutView() {
             {MILESTONES.map((m) => (
               <div
                 key={m.year}
-                className="p-5 rounded-2xl border border-white/80 dark:border-white/15 bg-white/70 dark:bg-[#1A120B]/75 backdrop-blur-xl shadow-[0_16px_36px_rgba(0,0,0,0.06),_inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_16px_36px_rgba(0,0,0,0.4),_inset_0_1px_0_rgba(255,255,255,0.1)] space-y-2.5 relative transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_16px_36px_rgba(255,85,0,0.15)] group"
+                className="p-5 rounded-2xl border border-white/80 dark:border-white/15 bg-white/70 dark:bg-surface/75 backdrop-blur-xl shadow-[0_16px_36px_rgba(0,0,0,0.06),_inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_16px_36px_rgba(0,0,0,0.4),_inset_0_1px_0_rgba(255,255,255,0.1)] space-y-2.5 relative transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-[0_16px_36px_rgba(255,85,0,0.15)] group"
               >
                 <div className="text-2xl sm:text-3xl font-['Poppins',sans-serif] font-extrabold text-accent tracking-tight group-hover:scale-105 transition-transform">
                   {m.year}
@@ -261,14 +272,14 @@ export function AboutView() {
               “
             </span>
             <blockquote className="text-xl sm:text-2xl md:text-3xl font-serif font-normal italic leading-snug text-white/95">
-              True luxury in the modern workplace isn’t gold leaf or ornament—it is physical freedom. The quiet sensation of sitting down for nine hours and finishing the day without an ounce of neck fatigue or lower-back stiffness.
+              Choose furniture that fits your space, your work and your everyday needs.
             </blockquote>
             <div className="pt-2">
               <div className="font-['Poppins',sans-serif] font-extrabold text-sm tracking-wider uppercase text-white">
-                The BESO Design Studio
+                BESO Furniture
               </div>
               <div className="font-['Inter',sans-serif] text-xs text-white/60 mt-0.5">
-                Architectural Ergonomics &amp; Woodworking · Abids, Hyderabad
+                Abids, Hyderabad
               </div>
             </div>
           </div>
@@ -277,7 +288,7 @@ export function AboutView() {
         {/* ─── 5. CTA: Explore Shop or Consult ─── */}
         <section className="text-center py-6 sm:py-10 space-y-4">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-['Poppins',sans-serif] font-bold text-ink tracking-tight">
-            Ready to Transform Your Workspace?
+            Find furniture for your workspace
           </h2>
           <p className="text-sm font-['Inter',sans-serif] text-ink/70 max-w-xl mx-auto leading-relaxed">
             Browse our full flagship line of BIFMA certified executive chairs and height-adjustable desks or consult with our Hyderabad studio.
@@ -285,7 +296,7 @@ export function AboutView() {
           <div className="flex items-center justify-center gap-3 pt-2 flex-wrap">
             <Link
               href="/products"
-              className="px-8 py-3.5 rounded-full bg-accent hover:bg-[rgb(var(--accent-hover-rgb))] text-white text-xs font-['Poppins',sans-serif] font-bold uppercase tracking-widest shadow-[0_12px_28px_rgba(255,85,0,0.35)] hover:scale-105 active:scale-95 transition-all"
+              className="px-8 py-3.5 rounded-full bg-accent hover:bg-[rgb(var(--accent-hover-rgb))] text-white dark:bg-ink dark:hover:bg-ink/90 dark:text-app dark:shadow-none text-xs font-['Poppins',sans-serif] font-bold uppercase tracking-widest shadow-[0_12px_28px_rgba(255,85,0,0.35)] hover:scale-105 active:scale-95 transition-all"
             >
               Explore Shop →
             </Link>

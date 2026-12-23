@@ -17,7 +17,7 @@ type RevealProps = {
  * Reveals its children with a fade-up when they enter the viewport.
  * Respects `prefers-reduced-motion` via the `.reveal` CSS fallback.
  */
-export function Reveal({children, className = '', threshold = 0.12, delay = 0, as = 'div'}: RevealProps) {
+export function Reveal({children, className = '', threshold = 0.05, delay = 0, as = 'div'}: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
   const Tag = as as 'div';
 
@@ -33,12 +33,12 @@ export function Reveal({children, className = '', threshold = 0.12, delay = 0, a
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             el.classList.add('is-visible');
-            el.style.transitionDelay = `${delay}ms`;
+            el.style.transitionDelay = `${Math.min(delay, 120)}ms`;
             io.unobserve(el);
           }
         });
       },
-      {threshold, rootMargin: '0px 0px -8% 0px'},
+      {threshold, rootMargin: '0px 0px 60px 0px'},
     );
     io.observe(el);
     return () => io.disconnect();

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from 'next/link';
+import { optimizedProductImage } from '@/lib/product-image';
 import { useCart } from '@/context/CartContext';
 
 interface Product {
@@ -58,7 +59,7 @@ export function ProductCard({product}: {product: Product}) {
   const compared = isInCompare(product.id);
 
   const imageSrc = product.image
-    ? product.image.startsWith('/')
+    ? product.image.startsWith('/') || product.image.startsWith('http://') || product.image.startsWith('https://')
       ? product.image
       : '/' + product.image
     : null;
@@ -66,15 +67,21 @@ export function ProductCard({product}: {product: Product}) {
   return (
     <div className="product-card group relative block">
       {/* Image area */}
-      <div className="product-image aspect-square bg-[#F4EFE6] dark:bg-[#140E0A] flex items-center justify-center relative overflow-hidden rounded-2xl">
+      <div className="product-image aspect-square bg-surface flex items-center justify-center relative overflow-hidden rounded-2xl">
         <Link href={`/products/${product.slug}`} className="absolute inset-0 z-0">
           {imageSrc ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={imageSrc}
+              loading="lazy"
+              decoding="async"
+              src={optimizedProductImage(imageSrc)}
               alt={product.name}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 product-img-element"
+              className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500 product-img-element"
               onError={(e) => {
+                if (e.currentTarget.getAttribute('src') !== imageSrc) {
+                  e.currentTarget.src = imageSrc;
+                  return;
+                }
                 e.currentTarget.style.display = 'none';
                 const parent = e.currentTarget.parentElement;
                 if (parent) {
@@ -120,7 +127,7 @@ export function ProductCard({product}: {product: Product}) {
             className={`w-8 h-8 rounded-full flex items-center justify-center transition-all backdrop-blur-md ${
               compared
                 ? 'bg-accent text-white shadow-md font-bold'
-                : 'bg-white/85 dark:bg-[#18110B]/85 hover:bg-white dark:hover:bg-[#22170E] text-ink/75 hover:text-ink border border-white/80 dark:border-white/15 shadow-sm'
+                : 'bg-white/85 dark:bg-surface/85 hover:bg-white dark:hover:bg-surface-2 text-ink/75 hover:text-ink border border-white/80 dark:border-white/15 shadow-sm'
             }`}
             title={compared ? 'In compare list (Click to remove)' : 'Add to compare'}
             aria-label="Compare product"
@@ -142,7 +149,7 @@ export function ProductCard({product}: {product: Product}) {
           className={`absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all backdrop-blur-md ${
             wishlisted
               ? 'bg-rose-500 text-white shadow-md'
-              : 'bg-white/85 dark:bg-[#18110B]/85 hover:bg-white dark:hover:bg-[#22170E] text-ink/65 hover:text-rose-500 border border-white/80 dark:border-white/15 shadow-sm'
+              : 'bg-white/85 dark:bg-surface/85 hover:bg-white dark:hover:bg-surface-2 text-ink/65 hover:text-rose-500 border border-white/80 dark:border-white/15 shadow-sm'
           }`}
           aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
           title={wishlisted ? 'In Wishlist' : 'Add to Wishlist'}
@@ -185,7 +192,7 @@ export function ProductCard({product}: {product: Product}) {
             className={`p-2 rounded-xl text-xs font-semibold shadow-lg transition-all flex items-center justify-center backdrop-blur-md ${
               compared
                 ? 'bg-accent text-white font-bold'
-                : 'bg-white/95 dark:bg-[#1A120B]/90 text-ink hover:bg-white dark:hover:bg-[#251A10] border border-white/80 dark:border-white/15'
+                : 'bg-white/95 dark:bg-surface/90 text-ink hover:bg-white dark:hover:bg-surface-2 border border-white/80 dark:border-white/15'
             }`}
             title={compared ? 'Remove from compare' : 'Compare product'}
             aria-label="Compare"
@@ -206,7 +213,7 @@ export function ProductCard({product}: {product: Product}) {
             className={`p-2 rounded-xl text-xs font-semibold shadow-lg transition-all flex items-center justify-center backdrop-blur-md ${
               wishlisted
                 ? 'bg-rose-500 text-white'
-                : 'bg-white/95 dark:bg-[#1A120B]/90 text-ink hover:bg-white dark:hover:bg-[#251A10] hover:text-rose-500 border border-white/80 dark:border-white/15'
+                : 'bg-white/95 dark:bg-surface/90 text-ink hover:bg-white dark:hover:bg-surface-2 hover:text-rose-500 border border-white/80 dark:border-white/15'
             }`}
             title={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
             aria-label="Wishlist"
@@ -246,12 +253,14 @@ export function ProductCard({product}: {product: Product}) {
             </span>
           )}
         </div>
-        <div className="hidden sm:flex items-center gap-2 mt-2">
-          <span className="text-[#D97706] text-sm">
-            {'\u2605'.repeat(Math.floor(product.rating))}
-          </span>
-          <span className="text-xs font-medium text-ink/60">({product.reviews})</span>
-        </div>
+        {product.reviews > 0 && (
+          <div className="hidden sm:flex items-center gap-2 mt-2">
+            <span className="text-accent accent-icon text-sm">
+              {'★'.repeat(Math.floor(product.rating))}
+            </span>
+            <span className="text-xs font-medium text-ink/60">({product.reviews})</span>
+          </div>
+        )}
 
         {/* Mobile CTA */}
         <div className="sm:hidden flex items-center justify-between mt-2 pt-2 border-t border-line/6">

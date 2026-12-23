@@ -240,7 +240,7 @@ export function ContactForm({defaultIntent}: {defaultIntent?: string}) {
 
             <button
               type="submit"
-              className="w-full py-3.5 rounded-full bg-accent hover:bg-accent-2 text-white text-xs font-extrabold uppercase tracking-widest shadow-lg shadow-accent/25 transition-all hover:scale-[1.01] active:scale-[0.98]"
+              className="w-full py-3.5 rounded-full bg-accent hover:bg-accent-2 text-white dark:bg-ink dark:hover:bg-ink/90 dark:text-app dark:shadow-none text-xs font-extrabold uppercase tracking-widest shadow-lg shadow-accent/25 transition-all hover:scale-[1.01] active:scale-[0.98]"
             >
               {submitLabel} →
             </button>

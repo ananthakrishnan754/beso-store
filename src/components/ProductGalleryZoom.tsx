@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useCallback, useEffect, createElement } from 'react';
+import { optimizedProductImage } from '@/lib/product-image';
 
 interface ProductGalleryZoomProps {
   productName: string;
@@ -20,13 +21,18 @@ export function ProductGalleryZoom({
   // Combine available images
   const allImages = React.useMemo(() => {
     const list = [mainImage, ...images.filter((img) => img !== mainImage)];
-    return list.map((src) => (src.startsWith('/') ? src : `/${src}`));
+    return list.map((src) =>
+      src.startsWith('/') || src.startsWith('http://') || src.startsWith('https://')
+        ? src
+        : `/${src}`,
+    );
   }, [mainImage, images]);
 
   const [activeTab, setActiveTab] = useState<'studio' | '3d'>('studio');
   const [selectedImgIndex, setSelectedImgIndex] = useState(0);
   const [isZooming, setIsZooming] = useState(false);
-  const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
+  const zoomFrame = useRef(0);
+  const pointer = useRef({ x: 0, y: 0 });
   const [modelReady, setModelReady] = useState(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
@@ -46,13 +52,25 @@ export function ProductGalleryZoom({
   }, [activeTab]);
 
   const activeSrc = allImages[selectedImgIndex] || mainImage;
+  const [failedImage, setFailedImage] = useState<string | null>(null);
+  const displaySrc = failedImage === activeSrc ? activeSrc : optimizedProductImage(activeSrc);
+
+  useEffect(() => () => cancelAnimationFrame(zoomFrame.current), []);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
-    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
-    setZoomPos({ x, y });
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    pointer.current = { x: e.clientX, y: e.clientY };
+    if (zoomFrame.current) return;
+    zoomFrame.current = requestAnimationFrame(() => {
+      zoomFrame.current = 0;
+      const container = containerRef.current;
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const x = Math.max(0, Math.min(100, ((pointer.current.x - rect.left) / rect.width) * 100));
+      const y = Math.max(0, Math.min(100, ((pointer.current.y - rect.top) / rect.height) * 100));
+      container.style.setProperty('--zoom-x', x + '%');
+      container.style.setProperty('--zoom-y', y + '%');
+    });
   }, []);
 
   return (
@@ -113,7 +131,7 @@ export function ProductGalleryZoom({
               {createElement('model-viewer', {
                 src: modelUrl,
                 alt: `${productName} — 3D Model`,
-                'auto-rotate': true,
+                'auto-rotate': window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches ? true : undefined,
                 'rotation-per-second': '15deg',
                 'camera-controls': true,
                 'camera-orbit': '20deg 76deg 85%',
@@ -144,10 +162,10 @@ export function ProductGalleryZoom({
         // ── Image Viewer with Boss's Cabin Hover Zoom ──
         <div
           ref={containerRef}
-          onMouseEnter={() => setIsZooming(true)}
+          onMouseEnter={() => setIsZooming(window.matchMedia('(hover: hover) and (pointer: fine)').matches)}
           onMouseLeave={() => setIsZooming(false)}
           onMouseMove={handleMouseMove}
-          className="relative w-full aspect-square md:aspect-[4/3] rounded-3xl overflow-hidden bg-white dark:bg-[#191919] border border-line/10 shadow-lg cursor-crosshair group"
+          className="relative w-full aspect-square md:aspect-[4/3] rounded-3xl overflow-hidden bg-surface border border-line/10 shadow-lg cursor-crosshair group"
         >
           {/* Subtle Ambient Studio Floor Shadow */}
           <div className="absolute inset-x-12 bottom-6 h-10 bg-black/10 dark:bg-black/40 rounded-full blur-xl pointer-events-none" />
@@ -155,7 +173,9 @@ export function ProductGalleryZoom({
           {/* Normal Product Image */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={activeSrc}
+            src={displaySrc}
+            decoding="async"
+            onError={() => setFailedImage(activeSrc)}
             alt={productName}
             className={`w-full h-full object-contain p-6 sm:p-10 transition-opacity duration-200 ${
               isZooming && activeTab === 'studio' ? 'opacity-0' : 'opacity-100'
@@ -169,8 +189,8 @@ export function ProductGalleryZoom({
                 isZooming ? 'opacity-100' : 'opacity-0'
               }`}
               style={{
-                backgroundImage: `url(${activeSrc})`,
-                backgroundPosition: `${zoomPos.x}% ${zoomPos.y}%`,
+                backgroundImage: `url(${displaySrc})`,
+                backgroundPosition: 'var(--zoom-x, 50%) var(--zoom-y, 50%)',
                 backgroundSize: '240%',
                 backgroundRepeat: 'no-repeat',
               }}
@@ -181,7 +201,7 @@ export function ProductGalleryZoom({
           {isZooming && activeTab === 'studio' && (
             <div
               className="absolute w-28 h-28 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-accent/70 shadow-[0_0_20px_rgb(var(--accent-rgb)/0.3)] pointer-events-none"
-              style={{ left: `${zoomPos.x}%`, top: `${zoomPos.y}%` }}
+              style={{ left: 'var(--zoom-x, 50%)', top: 'var(--zoom-y, 50%)' }}
             />
           )}
         </div>
@@ -202,7 +222,7 @@ export function ProductGalleryZoom({
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" className="w-full h-full object-contain" />
+              <img src={optimizedProductImage(src)} onError={e => { if (e.currentTarget.getAttribute('src') !== src) e.currentTarget.src = src; }} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain" />
             </button>
           ))}
         </div>

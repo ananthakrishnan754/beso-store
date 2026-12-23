@@ -2,91 +2,57 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { THEMES } from '@/lib/themes';
+import { useVisibleMotion } from './useVisibleMotion';
 
-const DEFAULT_HERO_VIDEO = '/assets/videos/hero-bg-dark-oak.webm';
-const DEFAULT_BASE = DEFAULT_HERO_VIDEO.replace(/\.(webm|mp4)$/i, '');
-
-const HERO_VIDEO_BY_ID = THEMES.reduce<Record<string, string>>((acc, theme) => {
-  if (theme.heroVideo) acc[theme.id] = theme.heroVideo;
-  return acc;
-}, {});
+const DEFAULT_BASE = '/assets/videos/hero-bg-dark-oak';
+const HERO_VIDEO_BY_ID = Object.fromEntries(THEMES.map(theme => [
+  theme.id, theme.heroVideo?.replace(/\.(webm|mp4)$/i, '') || DEFAULT_BASE,
+]));
+const POSTER_BASES = new Set(['hero-bg-dark-oak', 'hero-bg', 'hero-bg-oak', 'hero-bg-ivory']);
 
 export default function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  // Initialize directly from the current `data-theme` (set by the FOUC guard in
-  // the <head> BEFORE React hydrates), so the very first paint already shows the
-  // correct theme video — never a flash of the old default (hero-bg) first.
-  const resolveBase = () => {
-    if (typeof document === 'undefined') return DEFAULT_BASE;
-    const theme = document.documentElement.getAttribute('data-theme');
-    const src = (theme && HERO_VIDEO_BY_ID[theme]) || DEFAULT_HERO_VIDEO;
-    return src.replace(/\.(webm|mp4)$/i, '');
-  };
-  const [base, setBase] = useState<string>(() => resolveBase());
+  const [base, setBase] = useState(DEFAULT_BASE);
+  const canPlay = useVisibleMotion(videoRef);
+  const filename = base.split('/').pop() || 'hero-bg-dark-oak';
+  const poster = '/assets/videos/' + (POSTER_BASES.has(filename) ? filename : 'hero-bg-dark-oak') + '-poster.webp';
 
   useEffect(() => {
-    // Subtle parallax: drift the video upward slightly as the user scrolls.
-    let reduced = false;
-    try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch { /* */ }
-    const el = videoRef.current;
-    if (reduced || !el) return;
-
-    let ticking = false;
-    el.style.willChange = 'transform';
-
-    const update = () => {
-      ticking = false;
-      const y = window.scrollY;
-      const vh = window.innerHeight;
-      if (y > vh + 100) return; // past hero, skip calculation
-      el.style.transform = `translate3d(0, ${(y * 0.18).toFixed(1)}px, 0) scale(1.06)`;
+    const sync = () => {
+      const theme = document.documentElement.getAttribute('data-theme') || '';
+      setBase(HERO_VIDEO_BY_ID[theme] || DEFAULT_BASE);
     };
-
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(update);
-        ticking = true;
-      }
-    };
-
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  useEffect(() => {
-    const sync = () => setBase(resolveBase());
     sync();
     const observer = new MutationObserver(sync);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     return () => observer.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     videoRef.current?.load();
   }, [base]);
 
-  const handleError = (event: React.SyntheticEvent<HTMLVideoElement>) => {
-    if (base === DEFAULT_BASE) return;
-    setBase(DEFAULT_BASE);
-  };
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (canPlay) video.play().catch(() => {});
+    else video.pause();
+    return () => video.pause();
+  }, [base, canPlay]);
 
   return (
     <video
       ref={videoRef}
-      autoPlay
       loop
       muted
       playsInline
-      className="w-full h-full object-cover opacity-100 [filter:contrast(1.08)_saturate(1.08)]"
-      onError={handleError}
+      preload="none"
+      poster={poster}
+      className="w-full h-full object-cover"
+      onError={() => { if (base !== DEFAULT_BASE) setBase(DEFAULT_BASE); }}
     >
-      <source key={`${base}.webm`} src={`${base}.webm`} type="video/webm" />
-      <source key={`${base}.mp4`} src={`${base}.mp4`} type="video/mp4" />
+      <source key={base + '.webm'} src={base + '.webm'} type="video/webm" />
+      <source key={base + '.mp4'} src={base + '.mp4'} type="video/mp4" />
     </video>
   );
 }

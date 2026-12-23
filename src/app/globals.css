@@ -196,16 +196,16 @@ body {
   --brand-lime: 194 117 38;
 }
 
-/* Dark Obsidian Oak — Pitch-black obsidian, high-contrast crimson oak ember, smoked glass */
+/* Black — neutral charcoal surfaces with a restrained architectural accent. */
 [data-theme="dark-obsidian-oak"] {
   color-scheme: dark;
-  --app-rgb: 6 5 4;
-  --surface-rgb: 15 11 8;
-  --surface-2-rgb: 25 18 13;
-  --surface-subtle-rgb: 20 14 10;
-  --ink-rgb: 250 245 236;
-  --soft-rgb: 200 189 176;
-  --faint-rgb: 133 120 108;
+  --app-rgb: 11 11 11;
+  --surface-rgb: 24 24 24;
+  --surface-2-rgb: 34 34 34;
+  --surface-subtle-rgb: 17 17 17;
+  --ink-rgb: 251 244 238;
+  --soft-rgb: 214 208 202;
+  --faint-rgb: 163 157 151;
   --accent-rgb: 226 74 43;
   --accent-2-rgb: 242 98 63;
   --on-accent-rgb: 255 255 255;
@@ -213,7 +213,7 @@ body {
   --gold-rgb: 214 139 53;
   --line-rgb: 255 255 255;
   --line-strong-rgb: 255 255 255;
-  --glass: rgba(15, 11, 8, 0.88);
+  --glass: rgba(20, 20, 20, 0.92);
   --shadow-color: rgba(0, 0, 0, 0.65);
   --shadow-color-strong: rgba(0, 0, 0, 0.85);
   --glow-rgb: 226 74 43;
@@ -556,10 +556,10 @@ html.theme-switching *::after {
    caused a scroll shimmer/shake on some displays. */
 .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(12px);
   transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .reveal.is-visible {
   opacity: 1;
@@ -569,10 +569,10 @@ html.theme-switching *::after {
 .reveal-stagger > *,
 .stagger > * {
   opacity: 0;
-  transform: translateY(20px);
+  transform: translateY(12px);
   transition:
-    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--d, 0s);
 }
 .is-visible.reveal-stagger > *,
@@ -646,9 +646,9 @@ section[id] {
 
 /* ─── Glass Header ───────────────────────────────────────────────────────── */
 .glass-header {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
   border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 16px 40px -10px rgba(79, 49, 20, 0.12),
               0 1px 0 0 rgba(255, 255, 255, 0.95) inset,
@@ -659,9 +659,9 @@ section[id] {
               transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .dark .glass-header {
-  background: linear-gradient(135deg, rgba(22, 15, 10, 0.65) 0%, rgba(12, 8, 5, 0.7) 100%);
-  backdrop-filter: blur(32px) saturate(200%);
-  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  background: linear-gradient(135deg, rgb(var(--surface-rgb) / 0.94) 0%, rgb(var(--app-rgb) / 0.96) 100%);
+  backdrop-filter: blur(8px) saturate(120%);
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.75),
               0 1px 0 0 rgba(255, 255, 255, 0.2) inset,
@@ -674,7 +674,7 @@ section[id] {
               0 1px 0 0 rgba(255, 255, 255, 1) inset;
 }
 .dark .glass-header:hover {
-  background: linear-gradient(135deg, rgba(28, 19, 13, 0.75) 0%, rgba(16, 10, 6, 0.8) 100%);
+  background: linear-gradient(135deg, rgb(var(--surface-2-rgb) / 0.95) 0%, rgb(var(--surface-rgb) / 0.96) 100%);
   border-color: rgba(255, 255, 255, 0.24);
   box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.85),
               0 0 24px rgba(var(--accent-rgb) / 0.18),
@@ -805,12 +805,12 @@ section[id] {
   background: rgb(var(--surface-rgb));
   border: 1px solid rgb(var(--line-rgb) / 0.12);
   border-radius: 1.5rem;
-  transition: border-color 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+  transition: border-color 180ms ease, transform 200ms ease-out;
   overflow: hidden;
   box-shadow: 0 10px 25px -3px rgba(79, 49, 20, 0.06), 0 20px 40px -4px rgba(79, 49, 20, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 .dark .product-card {
-  background: linear-gradient(135deg, rgba(29, 20, 13, 0.9) 0%, rgba(18, 12, 8, 0.95) 100%);
+  background: linear-gradient(135deg, rgb(var(--surface-rgb)) 0%, rgb(var(--surface-subtle-rgb)) 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow: 0 14px 38px -4px rgba(0, 0, 0, 0.6), 0 24px 50px -6px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
@@ -840,7 +840,7 @@ section[id] {
 /* Part B · Product image 'pop' on hover — springy but refined */
 .product-card .product-image img.product-img-element,
 .product-card .product-image .fallback-icon {
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+  transition: transform 200ms ease-out;
 }
 .product-card:hover .product-image img.product-img-element {
   transform: scale(1.035);
@@ -1022,11 +1022,11 @@ html[data-design-mode='1'] .scroll-progress {
  * ───────────────────────────────────────────────────────────────────────── */
 :root,
 [data-theme] {
-  --accent-rgb: 255 85 0;
-  --accent-2-rgb: 255 107 0;
-  --accent-hover-rgb: 224 68 0;
-  --on-accent-rgb: 255 255 255;
-  --brand-lime: 255 85 0;
+  --accent-rgb: 255 100 10;
+  --accent-2-rgb: 255 133 61;
+  --accent-hover-rgb: 224 82 0;
+  --on-accent-rgb: 23 17 13;
+  --brand-lime: 255 100 10;
   --brand-grad-1-rgb: 255 122 26;
   --brand-grad-2-rgb: 255 85 0;
   --brand-grad-3-rgb: 224 68 0;
@@ -1035,9 +1035,14 @@ html[data-design-mode='1'] .scroll-progress {
 }
 
 [data-theme='dark-obsidian-oak'] {
-  --glow-rgb: 255 85 0;
-  --glow-color: rgba(255, 85, 0, 0.25);
-  --glow-strong: rgba(255, 107, 0, 0.55);
+  --accent-rgb: 255 100 10;
+  --accent-2-rgb: 255 133 61;
+  --accent-hover-rgb: 217 81 12;
+  --gold-rgb: 255 100 10;
+  --brand-lime: 255 100 10;
+  --glow-rgb: 27 27 27;
+  --glow-color: rgba(0, 0, 0, 0.3);
+  --glow-strong: rgba(255, 100, 10, 0.22);
 }
 
 /* ─── Product page palette preview (client review) ────────────────────────
@@ -1051,7 +1056,7 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] {
   color-scheme: dark;
 
   /* Client palette */
-  --primary: #F36718;
+  --primary: #FF640A;
   --primary-hover: #FF853D;
   --primary-active: #D9510C;
   --secondary: #FBF4EE;
@@ -1066,10 +1071,10 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] {
   --text-muted: #A39D97;
   --text-disabled: #77716D;
   --border-primary: #303030;
-  --border-selected: #F36718;
+  --border-selected: #FF640A;
   --selection-bg: #2A1A12;
   --progress-track: #292929;
-  --progress-fill: #F36718;
+  --progress-fill: #FF640A;
 
   /* Site token mapping */
   --app-rgb: 11 11 11;
@@ -1079,20 +1084,20 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] {
   --ink-rgb: 251 244 238;
   --soft-rgb: 214 208 202;
   --faint-rgb: 163 157 151;
-  --accent-rgb: 243 103 24;
+  --accent-rgb: 255 100 10;
   --accent-2-rgb: 255 133 61;
-  --on-accent-rgb: 251 244 238;
+  --on-accent-rgb: 23 17 13;
   --danger-rgb: 217 81 12;
-  --gold-rgb: 243 103 24;
+  --gold-rgb: 255 100 10;
   --line-rgb: 48 48 48;
   --line-strong-rgb: 48 48 48;
   --glass: rgba(25, 25, 25, 0.92);
   --shadow-color: rgba(0, 0, 0, 0.6);
   --shadow-color-strong: rgba(0, 0, 0, 0.85);
-  --glow-rgb: 243 103 24;
-  --glow-color: rgba(243, 103, 24, 0.25);
-  --glow-strong: rgba(255, 133, 61, 0.55);
-  --brand-lime: 243 103 24;
+  --glow-rgb: 27 27 27;
+  --glow-color: rgba(0, 0, 0, 0.3);
+  --glow-strong: rgba(255, 100, 10, 0.22);
+  --brand-lime: 255 100 10;
 }
 
 /* Second client colour option: keep the same dark surfaces and swap the
@@ -1107,9 +1112,9 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] {
   --accent-2-rgb: 255 255 255;
   --on-accent-rgb: 11 11 11;
   --gold-rgb: 251 244 238;
-  --glow-rgb: 251 244 238;
-  --glow-color: rgba(251, 244, 238, 0.16);
-  --glow-strong: rgba(255, 255, 255, 0.38);
+  --glow-rgb: 27 27 27;
+  --glow-color: rgba(0, 0, 0, 0.3);
+  --glow-strong: rgba(255, 255, 255, 0.18);
   --brand-lime: 251 244 238;
 }
 
@@ -1140,33 +1145,33 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] .product-stage-
   );
 }
 
-/* ─── Rich Amber — third client theme (logo colour + golden caramel) ─────── */
+/* Rich Amber — neutral showroom surfaces, with the logo's amber in small accents. */
 [data-theme='rich-amber'] {
   color-scheme: dark;
-  --app-rgb: 20 12 7;
-  --surface-rgb: 34 20 11;
-  --surface-2-rgb: 45 28 15;
-  --surface-subtle-rgb: 27 16 9;
+  --app-rgb: 13 13 13;
+  --surface-rgb: 25 25 25;
+  --surface-2-rgb: 34 34 34;
+  --surface-subtle-rgb: 17 17 17;
   --ink-rgb: 251 244 238;
-  --soft-rgb: 215 197 176;
-  --faint-rgb: 166 138 110;
-  --accent-rgb: 150 88 27;
-  --accent-2-rgb: 252 127 4;
-  --accent-hover-rgb: 252 135 21;
-  --on-accent-rgb: 251 244 238;
+  --soft-rgb: 214 208 202;
+  --faint-rgb: 163 157 151;
+  --accent-rgb: 255 100 10;
+  --accent-2-rgb: 255 133 61;
+  --accent-hover-rgb: 224 82 0;
+  --on-accent-rgb: 13 13 13;
   --danger-rgb: 220 80 60;
-  --gold-rgb: 224 154 69;
+  --gold-rgb: 255 100 10;
   --line-rgb: 255 255 255;
   --line-strong-rgb: 255 255 255;
-  --glass: rgba(34, 20, 11, 0.88);
+  --glass: rgba(20, 20, 20, 0.92);
   --shadow-color: rgba(0, 0, 0, 0.65);
   --shadow-color-strong: rgba(0, 0, 0, 0.85);
-  --glow-rgb: 150 88 27;
-  --glow-color: rgba(150, 88, 27, 0.3);
-  --glow-strong: rgba(252, 135, 21, 0.55);
-  --brand-lime: 150 88 27;
-  --brand-grad-1-rgb: 255 196 120;
-  --brand-grad-2-rgb: 252 135 21;
+  --glow-rgb: 28 28 28;
+  --glow-color: rgba(0, 0, 0, 0.3);
+  --glow-strong: rgba(255, 100, 10, 0.22);
+  --brand-lime: 255 100 10;
+  --brand-grad-1-rgb: 251 244 238;
+  --brand-grad-2-rgb: 251 244 238;
   --brand-grad-3-rgb: 251 244 238;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Poppins', system-ui, sans-serif;
@@ -1184,49 +1189,76 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] .product-stage-
   color: transparent;
 }
 
-/* Rich Amber visibility: no brown-on-dark text. Accent text becomes the
-   cream logo colour; buttons stay brown with white content. */
-[data-theme='rich-amber'] [class*='text-accent'] {
-  color: rgb(var(--ink-rgb)) !important;
-}
-[data-theme='rich-amber'] .text-gradient {
-  background-image: linear-gradient(
-    135deg,
-    rgb(var(--ink-rgb)) 0%,
-    rgb(var(--accent-2-rgb)) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Client dark palette: white typography, neutral surfaces, and accent colours
+   reserved for icons, progress, selected states and fine details. */
+:is([data-theme='dark-obsidian-oak'], [data-theme='rich-amber']) .text-accent {
+  color: rgb(var(--ink-rgb));
 }
 
-/* Featured showcase button combo: brown button/white text + white
-   button/brown text. Scoped to Amber so Black and White stay unchanged. */
-[data-theme='rich-amber'] .showcase-cta {
-  background-color: rgb(var(--accent-rgb));
-  color: #fff;
-}
-[data-theme='rich-amber'] .showcase-cta:hover {
-  background-color: rgb(var(--accent-hover-rgb));
-}
-[data-theme='rich-amber'] .showcase-secondary {
-  background-color: #fff !important;
-  border-color: #fff !important;
+:is([data-theme='dark-obsidian-oak'], [data-theme='rich-amber']) :is(svg.text-accent, .text-accent svg, .accent-icon, .showcase-spec-icon) {
   color: rgb(var(--accent-rgb));
 }
-[data-theme='rich-amber'] .showcase-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.9) !important;
-  color: rgb(var(--accent-rgb));
+
+:is([data-theme='dark-obsidian-oak'], [data-theme='rich-amber']) :is(.text-gradient, .brand-gradient-text) {
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+  color: rgb(var(--ink-rgb));
 }
-[data-theme='rich-amber'] .showcase-compare-active {
+
+.showcase-sheen {
+  background: radial-gradient(ellipse at 6% 6%, rgba(255,255,255,0.72), transparent 48%);
+}
+
+.dark .showcase-sheen {
+  background: radial-gradient(ellipse at 6% 6%, rgba(255,255,255,0.065), transparent 50%);
+}
+
+:is([data-theme='dark-obsidian-oak'], [data-theme='rich-amber']) :is(.showcase-cta, .btn-beso) {
   background-color: rgb(var(--accent-rgb));
+  color: rgb(var(--on-accent-rgb));
+  box-shadow: none;
+}
+
+:is([data-theme='dark-obsidian-oak'], [data-theme='rich-amber']) :is(.showcase-cta, .btn-beso):hover {
+  background-color: rgb(var(--accent-2-rgb));
+  box-shadow: 0 0 0 1px rgb(var(--accent-rgb) / 0.65);
+}
+
+:is([data-theme='dark-obsidian-oak'], [data-theme='rich-amber']) .showcase-secondary {
+  background-color: rgb(var(--surface-2-rgb));
+  border-color: rgb(var(--line-rgb) / 0.16);
+  color: rgb(var(--ink-rgb));
+}
+
+:is([data-theme='dark-obsidian-oak'], [data-theme='rich-amber']) .showcase-secondary:hover {
+  border-color: rgb(var(--accent-rgb) / 0.6);
+  background-color: rgb(var(--surface-rgb));
+}
+
+:is([data-theme='dark-obsidian-oak'], [data-theme='rich-amber']) .showcase-compare-active {
+  background-color: rgb(var(--surface-2-rgb));
   border-color: rgb(var(--accent-rgb));
-  color: #fff;
+  color: rgb(var(--ink-rgb));
 }
-[data-theme='rich-amber'] .showcase-spec-icon {
-  background-color: #fff !important;
-  border-color: #fff !important;
-  color: rgb(var(--accent-rgb)) !important;
+
+:is([data-theme='dark-obsidian-oak'], [data-theme='rich-amber']) .showcase-spec-icon {
+  background-color: rgb(var(--surface-2-rgb));
+  border-color: rgb(var(--accent-rgb) / 0.35);
+  color: rgb(var(--accent-rgb));
+}
+
+:is([data-theme='dark-obsidian-oak'], [data-theme='rich-amber']) .showcase-active-slide {
+  background-color: rgb(var(--surface-2-rgb));
+  box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb));
+  color: rgb(var(--ink-rgb));
+}
+
+:is([data-theme='dark-obsidian-oak'], [data-theme='rich-amber']) .footer-dark {
+  background-color: rgb(var(--app-rgb));
+}
+
+:is([data-theme='dark-obsidian-oak'], [data-theme='rich-amber']) .footer-dark h4 {
+  color: rgb(var(--ink-rgb)) !important;
 }
 
 [data-theme='rich-amber'] .product-stage {
@@ -1239,4 +1271,189 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] .product-stage-
     rgb(var(--surface-rgb)) 50%,
     rgb(var(--app-rgb)) 85%
   );
+}
+
+
+/* Home editorial typography and hero composition. */
+.home-hero {
+  background: rgb(var(--app-rgb));
+}
+
+.home-hero-title {
+  font-size: clamp(2.35rem, 5vw, 4.65rem);
+  line-height: 1.05;
+  letter-spacing: -0.052em;
+}
+
+.home-hero-visual {
+  width: 100%;
+  height: clamp(245px, 38svh, 420px);
+}
+
+.home-hero-visual video {
+  object-position: 62% center;
+}
+
+.home-hero-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(var(--app-rgb)) 0%,
+    rgb(var(--app-rgb) / 0) 20%,
+    rgb(var(--app-rgb) / 0) 76%,
+    rgb(var(--app-rgb)) 100%
+  );
+}
+
+.home-landing h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.65vw, 3.3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.home-landing .home-showcase-heading {
+  font-size: clamp(1.35rem, 2.5vw, 2.35rem);
+}
+
+@media (min-width: 768px) {
+  .home-hero-visual {
+    width: 70%;
+    height: 100%;
+  }
+
+  .home-hero-visual::after {
+    background:
+      linear-gradient(
+        90deg,
+        rgb(var(--app-rgb)) 0%,
+        rgb(var(--app-rgb) / 0.97) 9%,
+        rgb(var(--app-rgb) / 0.8) 20%,
+        rgb(var(--app-rgb) / 0.24) 42%,
+        rgb(var(--app-rgb) / 0) 64%
+      ),
+      linear-gradient(0deg, rgb(var(--app-rgb)) 0%, rgb(var(--app-rgb) / 0) 17%);
+  }
+}
+
+@media (max-width: 767px) {
+  .home-hero-title {
+    font-size: clamp(2.2rem, 8.9vw, 3.7rem);
+  }
+}
+
+
+/* A generous, image-first product stage for the featured desks. */
+.showcase-product-stage {
+  background: radial-gradient(ellipse at 50% 46%, rgb(var(--surface-rgb)) 0%, rgb(var(--surface-subtle-rgb)) 72%);
+  border: 1px solid rgb(var(--line-rgb) / 0.12);
+}
+
+.dark .showcase-product-stage {
+  background:
+    radial-gradient(ellipse at 50% 73%, rgb(var(--accent-rgb) / 0.07), transparent 58%),
+    radial-gradient(ellipse at 50% 43%, rgb(var(--surface-2-rgb)) 0%, rgb(var(--surface-rgb)) 72%);
+  border-color: rgb(var(--line-rgb) / 0.13);
+}
+
+.showcase-product-image {
+  filter: drop-shadow(0 17px 14px rgb(0 0 0 / 0.18));
+}
+
+@media (max-width: 1023px) {
+  .showcase-product-stage {
+    max-height: 300px;
+  }
+}
+
+/* The touch carousel uses the browser's native scrolling and snap points. */
+.showcase-track {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+  padding-bottom: 8px;
+}
+.showcase-card {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+  box-shadow: 0 4px 12px rgb(var(--ink-rgb) / 0.06);
+}
+@media (min-width: 1280px) and (min-height: 720px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .showcase-section {
+    height: 265vh;
+    height: 265svh;
+  }
+  .showcase-sticky {
+    position: sticky;
+    top: 84px;
+    height: calc(100vh - 84px);
+    height: calc(100svh - 84px);
+  }
+  .showcase-track {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+  .showcase-card {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    contain: layout paint;
+  }
+  .showcase-card:nth-child(n+2) {
+    transform: translate3d(0, 100%, 0);
+    visibility: hidden;
+  }
+}
+
+/* Touch screens avoid constantly compositing blurred glass and hover effects. */
+@media (hover: none), (pointer: coarse), (max-width: 767px) {
+  .glass-header,
+  .dark .glass-header,
+  [class*="backdrop-blur"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .product-card:hover,
+  .dark .product-card:hover,
+  .product-card:hover .product-image img.product-img-element,
+  .showcase-product-stage .showcase-product-image {
+    transform: none;
+  }
+  .showcase-product-image {
+    filter: none;
+  }
+  .animate-ping,
+  .animate-pulse {
+    animation: none;
+  }
+  .reveal,
+  .reveal-stagger > *,
+  .stagger > * {
+    transform: none;
+    transition-duration: 200ms;
+    transition-delay: 0ms !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-pulse,
+  .animate-ping {
+    animation: none !important;
+  }
 }

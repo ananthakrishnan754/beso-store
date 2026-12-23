@@ -1,14 +1,16 @@
-import products from '@/data/products.json';
+import {getStoreProducts} from '@/lib/store-catalog';
 import {ProductCard} from '@/components/ProductCard';
 import type {Metadata} from 'next';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'All Products',
-  description: 'Browse our full collection of premium office and home furniture.',
+  description: 'Browse our selection of office and home furniture.',
 };
 
-function getUniqueSubcategories() {
-  const subs = [...new Set((products as any[]).map((p) => p.subcategory))];
+function getUniqueSubcategories(catalog: any[]) {
+  const subs = [...new Set(catalog.map((p) => p.subcategory))];
   return subs.sort();
 }
 
@@ -28,18 +30,19 @@ const SUB_LABELS: Record<string, string> = {
   sofa: 'Sofas',
 };
 
-export default function ProductsPage({
+export default async function ProductsPage({
   searchParams,
 }: {
   searchParams: {category?: string; subcategory?: string};
 }) {
-  const filtered = (products as any[]).filter((p) => {
+  const catalog = await getStoreProducts();
+  const filtered = catalog.filter((p) => {
     if (searchParams.category && p.category !== searchParams.category) return false;
     if (searchParams.subcategory && p.subcategory !== searchParams.subcategory) return false;
     return true;
   });
 
-  const subcategories = getUniqueSubcategories();
+  const subcategories = getUniqueSubcategories(catalog);
   const catLabel = searchParams.category
     ? searchParams.category === 'office'
       ? 'Office'

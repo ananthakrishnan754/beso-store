@@ -29,44 +29,7 @@ export function ProductReviewsSection({
 }: ProductReviewsSectionProps) {
   const storageKey = `beso_reviews_${productId}`;
 
-  // Default seed reviews
-  const defaultReviews: ReviewItem[] = [
-    {
-      id: `r-${productId}-1`,
-      name: 'Dr. Vivek Menon',
-      role: 'Spine Ergonomist, Bengaluru',
-      rating: 5,
-      date: '2 weeks ago',
-      title: 'Remarkable lumbar contour and synchro tilt',
-      comment: `Installed the ${productName} for our research lab. The double-layer mesh tension distribution relieves lower back compression remarkably well during 8+ hour continuous computing sessions.`,
-      verified: true,
-      helpfulCount: 24,
-    },
-    {
-      id: `r-${productId}-2`,
-      name: 'Priyanka Sundaram',
-      role: 'Creative Director, Indiranagar',
-      rating: 5,
-      date: '1 month ago',
-      title: 'Premium build quality that outshines imported brands',
-      comment: `Visited the Abids flagship showroom and tried several options. The solid construction, quiet mechanics, and clean aesthetic make this piece exceptional value for money.`,
-      verified: true,
-      helpfulCount: 18,
-    },
-    {
-      id: `r-${productId}-3`,
-      name: 'Aditya Kulkarni',
-      role: 'Software Architect, Hyderabad',
-      rating: 4,
-      date: '2 months ago',
-      title: 'Sturdy, comfortable, seamless delivery',
-      comment: `White-glove assembly was done within 48 hours of dispatch. Adjustments for armrest width and seat depth are intuitive and firm. Highly recommend.`,
-      verified: true,
-      helpfulCount: 11,
-    },
-  ];
-
-  const [reviewsList, setReviewsList] = useState<ReviewItem[]>(defaultReviews);
+  const [reviewsList, setReviewsList] = useState<ReviewItem[]>([]);
   const [formOpen, setFormOpen] = useState(false);
   const [successMsg, setSuccessMsg] = useState(false);
   const [reviewIndex, setReviewIndex] = useState(0);
@@ -85,7 +48,7 @@ export function ProductReviewsSection({
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          setReviewsList(parsed);
+          setReviewsList(parsed.filter((review: ReviewItem) => !review.id.startsWith(`r-${productId}-`)));
         }
       }
     } catch {
@@ -100,13 +63,13 @@ export function ProductReviewsSection({
     const newReview: ReviewItem = {
       id: `rev-${Date.now()}`,
       name: formName.trim(),
-      role: formRole.trim() || 'Verified Customer',
+      role: formRole.trim() || 'Customer',
       rating: formRating,
       date: 'Just now',
-      title: formTitle.trim() || 'Exceptional Ergonomics',
+      title: formTitle.trim() || 'Review',
       comment: formComment.trim(),
-      verified: true,
-      helpfulCount: 1,
+      verified: false,
+      helpfulCount: 0,
     };
 
     const updated = [newReview, ...reviewsList];
@@ -145,7 +108,7 @@ export function ProductReviewsSection({
             Reviews &amp; Ratings for {productName}
           </h2>
           <p className="text-ink/50 text-sm mt-1">
-            Real experiences from verified homeowners, designers, and corporate workspace buyers.
+            Share your experience with this product.
           </p>
         </div>
 
@@ -167,7 +130,7 @@ export function ProductReviewsSection({
               ✓
             </span>
             <span>
-              <strong>Thank you!</strong> Your review for {productName} has been published successfully.
+              <strong>Thank you!</strong> Your review for {productName} has been saved on this device.
             </span>
           </div>
           <button
@@ -188,7 +151,7 @@ export function ProductReviewsSection({
           <div className="border-b border-line/10 pb-4">
             <h3 className="text-lg font-bold text-ink">Share your experience</h3>
             <p className="text-xs text-ink/50 mt-0.5">
-              Help other customers choose the right ergonomics for their workspace.
+              Tell us about your experience with this product.
             </p>
           </div>
 
@@ -291,57 +254,47 @@ export function ProductReviewsSection({
         </form>
       )}
 
-      {/* ─── Aggregate Rating Overview ─── */}
-      <div className="grid md:grid-cols-12 gap-8 items-center p-6 sm:p-8 rounded-3xl bg-surface border border-line/10">
-        <div className="md:col-span-4 text-center md:text-left space-y-2 border-b md:border-b-0 md:border-r border-line/10 pb-6 md:pb-0 md:pr-8">
-          <div className="text-5xl sm:text-6xl font-black text-ink tracking-tight">
-            {rating.toFixed(1)}
-          </div>
-          <div className="flex items-center justify-center md:justify-start gap-1 text-amber-500 text-lg">
-            {'★'.repeat(Math.floor(rating))}
-            {rating % 1 !== 0 && '★'}
-          </div>
-          <p className="text-xs text-ink/50">
-            Based on {reviewsList.length} verified customer reviews
-          </p>
-          <div className="pt-2">
-            <span className="inline-block px-3 py-1 rounded-full bg-accent text-white font-bold text-[10px] tracking-wider uppercase border border-accent/25">
-              96% Recommended by Buyers
-            </span>
-          </div>
+      {reviewsList.length === 0 && totalReviews === 0 ? (
+        <div className="rounded-2xl bg-surface border border-line/10 p-6 text-ink/75 text-sm">
+          No reviews yet. Be the first to review this product.
         </div>
-
-        {/* Rating Breakdown Bars */}
-        <div className="md:col-span-8 space-y-2.5">
-          {[
-            { stars: '5 Star', pct: '82%' },
-            { stars: '4 Star', pct: '14%' },
-            { stars: '3 Star', pct: '3%' },
-            { stars: '2 Star', pct: '1%' },
-            { stars: '1 Star', pct: '0%' },
-          ].map((bar) => (
-            <div key={bar.stars} className="flex items-center gap-3 text-xs">
-              <span className="w-12 text-ink/60 font-medium">{bar.stars}</span>
-              <div className="flex-1 h-2 rounded-full bg-surfaceSubtle overflow-hidden relative">
-                <div
-                  className="h-full bg-amber-500 rounded-full"
-                  style={{ width: bar.pct }}
-                />
-              </div>
-              <span className="w-8 text-right text-ink/50 font-mono text-[11px]">
-                {bar.pct}
-              </span>
+      ) : (
+        <div className="grid md:grid-cols-12 gap-8 items-center p-6 sm:p-8 rounded-3xl bg-surface border border-line/10">
+          <div className="md:col-span-4 text-center md:text-left space-y-2">
+            <div className="text-5xl sm:text-6xl font-black text-ink tracking-tight">
+              {reviewsList.length > 0
+                ? (reviewsList.reduce((sum, review) => sum + review.rating, 0) / reviewsList.length).toFixed(1)
+                : rating.toFixed(1)}
             </div>
-          ))}
+            <p className="text-xs text-ink/60">
+              {reviewsList.length > 0 ? `${reviewsList.length} review${reviewsList.length === 1 ? '' : 's'} shown here` : `${totalReviews} customer rating${totalReviews === 1 ? '' : 's'}`}
+            </p>
+          </div>
+          {reviewsList.length > 0 && (
+            <div className="md:col-span-8 space-y-2.5">
+              {[5, 4, 3, 2, 1].map((stars) => {
+                const percent = Math.round(reviewsList.filter((review) => review.rating === stars).length / reviewsList.length * 100);
+                return (
+                  <div key={stars} className="flex items-center gap-3 text-xs">
+                    <span className="w-12 text-ink/60 font-medium">{stars} Star</span>
+                    <div className="flex-1 h-2 rounded-full bg-surfaceSubtle overflow-hidden">
+                      <div className="h-full bg-accent rounded-full" style={{width: `${percent}%`}} />
+                    </div>
+                    <span className="w-8 text-right text-ink/50">{percent}%</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
-      </div>
+      )}
 
-      {/* ─── Verified Reviews Carousel ─── */}
-      <div className="space-y-4">
+      {/* ─── Review carousel ─── */}
+      {reviewsList.length > 0 && <div className="space-y-4">
         <div className="flex items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold text-accent uppercase tracking-widest block mb-1">
-              Verified Feedback
+              Customer reviews
             </span>
             <h3 className="text-lg font-bold text-ink">
               What Customers Say
@@ -447,7 +400,7 @@ export function ProductReviewsSection({
             />
           ))}
         </div>
-      </div>
+      </div>}
     </section>
   );
 }

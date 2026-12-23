@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import fs from 'node:fs';
 import path from 'node:path';
-import products from '@/data/products.json';
 import { notFound } from 'next/navigation';
 import { CheckoutButton } from '@/components/CheckoutButton';
 import { ViewInYourRoom } from '@/components/ViewInYourRoom';
@@ -12,11 +11,10 @@ import { ProductRecommendations } from '@/components/ProductRecommendations';
 import { ProductPageTheme } from '@/components/ProductPageTheme';
 import { WishlistButton } from '@/components/WishlistButton';
 import { productModelUrl } from '@/lib/arModels';
+import { getStoreProduct, getStoreProducts } from '@/lib/store-catalog';
 import type { Metadata } from 'next';
 
-function getProduct(slug: string) {
-  return (products as any[]).find((p) => p.slug === slug);
-}
+export const dynamic = 'force-dynamic';
 
 function getModelUrl(slug: string, subcategory?: string): string | undefined {
   const url = productModelUrl(slug);
@@ -48,10 +46,11 @@ function formatPrice(amount: number) {
   }).format(amount);
 }
 
-/** Normalize a store-relative asset path to a root-relative URL. */
+/** Normalize a store-relative asset path or absolute CDN URL. */
 function assetUrl(p?: string): string {
   if (!p) return '/assets/images/products/executive-chair-01.jpg';
-  return p.startsWith('/') ? p : `/${p}`;
+  if (p.startsWith('http://') || p.startsWith('https://') || p.startsWith('/')) return p;
+  return `/${p}`;
 }
 
 export async function generateMetadata({
@@ -59,7 +58,7 @@ export async function generateMetadata({
 }: {
   params: { slug: string };
 }): Promise<Metadata> {
-  const product = getProduct(params.slug);
+  const product = await getStoreProduct(params.slug);
   if (!product) return { title: 'Not Found' };
   return {
     title: product.name,
@@ -67,15 +66,16 @@ export async function generateMetadata({
   };
 }
 
-export default function ProductDetailPage({
+export default async function ProductDetailPage({
   params,
   searchParams,
 }: {
   params: { slug: string };
   searchParams: { palette?: string };
 }) {
-  const product = getProduct(params.slug);
+  const product = await getStoreProduct(params.slug);
   if (!product) notFound();
+  const allProducts = await getStoreProducts();
 
   const palette = searchParams.palette === 'white' ? 'white' : 'orange';
 
@@ -148,7 +148,7 @@ export default function ProductDetailPage({
             <ProductGalleryZoom
               productName={product.name}
               mainImage={assetUrl(product.image)}
-              images={product.images}
+              images={(product.images || []).map(assetUrl)}
               subcategory={product.subcategory}
               modelUrl={modelUrl}
             />
@@ -168,16 +168,18 @@ export default function ProductDetailPage({
 
             {/* Ratings & reviews jump link */}
             <div className="flex items-center gap-3">
-              <span className="text-amber-500 text-base leading-none tracking-tight">
-                {'★'.repeat(Math.floor(product.rating))}
-                <span className="text-ink/15">{'★'.repeat(5 - Math.floor(product.rating))}</span>
-              </span>
-              <span className="text-sm font-bold text-ink">{product.rating}</span>
-              <a href="#reviews" className="text-xs text-ink/50 hover:text-ink font-medium underline underline-offset-2">
-                {product.reviews} verified reviews
+              {product.reviews > 0 && (
+                <>
+                  <span className="text-accent accent-icon text-base leading-none tracking-tight">
+                    {'★'.repeat(Math.floor(product.rating))}
+                    <span className="text-ink/15">{'★'.repeat(5 - Math.floor(product.rating))}</span>
+                  </span>
+                  <span className="text-sm font-bold text-ink">{product.rating}</span>
+                </>
+              )}
+              <a href="#reviews" className="text-xs text-ink/60 hover:text-ink font-medium underline underline-offset-2">
+                {product.reviews > 0 ? `${product.reviews} reviews` : 'No reviews yet'}
               </a>
-              <span className="mx-1 h-3 w-px bg-line/10" aria-hidden="true" />
-              <span className="text-xs text-accent font-bold">BIFMA Certified</span>
             </div>
 
             {/* Price */}
@@ -193,7 +195,7 @@ export default function ProductDetailPage({
                 )}
               </div>
               <p className="text-[11px] text-ink/50 tracking-wide">
-                Inclusive of GST · PAN-India white-glove shipping
+                Inclusive of GST · Delivery options available
               </p>
             </div>
 
@@ -251,14 +253,14 @@ export default function ProductDetailPage({
                 rel="noopener noreferrer"
                 className="text-xs font-semibold text-ink/50 hover:text-accent transition-colors inline-flex items-center gap-1.5"
               >
-                <span>Need ergonomic cabin planning?</span>
-                <span className="underline underline-offset-2">Ask Specialist on WhatsApp →</span>
+                <span>Need help choosing?</span>
+                <span className="underline underline-offset-2">Contact us on WhatsApp →</span>
               </a>
             </div>
 
             {/* Product SKU */}
             <div className="text-[10px] text-ink/30 uppercase tracking-widest font-mono text-center">
-              SKU: {product.sku} · Direct Factory Dispatch
+              SKU: {product.sku}
             </div>
           </div>
         </div>
@@ -278,10 +280,10 @@ export default function ProductDetailPage({
           <div id="specs" className="mt-20 max-w-4xl">
             <div className="mb-6">
               <span className="text-xs font-bold text-accent tracking-widest uppercase">
-                Materials &amp; Engineering
+                Materials &amp; details
               </span>
               <h2 className="text-2xl font-extrabold text-ink tracking-tight mt-1">
-                Technical Specifications
+                Specifications
               </h2>
             </div>
             <div className="border border-line/10 rounded-2xl overflow-hidden bg-surface">
@@ -321,6 +323,7 @@ export default function ProductDetailPage({
           currentProductId={product.id}
           category={product.category}
           subcategory={product.subcategory}
+          products={allProducts}
         />
       </div>
     </div>

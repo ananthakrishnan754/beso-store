@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
-import products from '@/data/products.json';
+import {getCatalogProducts} from '@/lib/catalog';
 
 function formatPrice(amount: number) {
   return new Intl.NumberFormat('en-IN', {
@@ -26,53 +26,43 @@ interface Hotspot {
 
 export function ShoppableRoomHotspots() {
   const { addToCart } = useCart();
-  const all = products as any[];
+  const all = getCatalogProducts();
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   const room = {
     id: 'beso-exec-suite',
-    title: 'Horizon Executive Suite',
-    subtitle: 'Director Cabin · Bespoke Workplace Setting',
+    title: 'Explore the workspace',
+    subtitle: 'Executive office',
     image: '/assets/images/beso-curated-executive-suite.jpg',
     hotspots: [
       {
-        id: 'hs-chair',
+        id: 'hs-desk',
         num: 1,
-        productId: 2, // EZEEBEE Zig Zag High Executive Chair
+        productId: 80, // L Shape 10.5ft Table — MK-D0132
+        x: 58,
+        y: 54,
+        label: 'L Shape 10.5ft Table — MK-D0132',
+        cardAlign: 'center',
+        cardSide: 'top',
+      },
+      {
+        id: 'hs-chair',
+        num: 2,
+        productId: 84, // L Shape 10.5ft Table — ZW-B32M
         x: 44.5,
         y: 35,
-        label: 'Zig Zag High Executive Chair',
+        label: 'L Shape 10.5ft Table — ZW-B32M',
         cardAlign: 'center',
         cardSide: 'bottom',
       },
       {
-        id: 'hs-desk',
-        num: 2,
-        productId: 8, // BESO Horizon Executive Table
-        x: 58,
-        y: 54,
-        label: 'Horizon Executive Table',
-        cardAlign: 'center',
-        cardSide: 'top',
-      },
-      {
         id: 'hs-visitor',
         num: 3,
-        productId: 46, // EZEEBEE Zig Zag Visitor Chair
+        productId: 86, // L Shape 10.5ft Table — D0132 Dark Grey + Walnut
         x: 18,
         y: 64,
-        label: 'Zig Zag Cantilever Chair',
+        label: 'L Shape 10.5ft Table — D0132 Dark Grey + Walnut',
         cardAlign: 'left',
-        cardSide: 'top',
-      },
-      {
-        id: 'hs-stool',
-        num: 4,
-        productId: 63, // BESO Upholstered Bar Stool
-        x: 90.5,
-        y: 62,
-        label: 'BESO Accent Stool',
-        cardAlign: 'right',
         cardSide: 'top',
       },
     ] as Hotspot[],
@@ -103,13 +93,13 @@ export function ShoppableRoomHotspots() {
         <div className="lg:col-span-5 space-y-6">
           <div>
             <span className="text-xs font-bold text-accent uppercase tracking-widest block mb-2">
-              Curated Spaces · Tagged Products
+              Shop the room
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-ink tracking-tight leading-tight">
-              Horizon Executive Suite
+              Explore the workspace
             </h2>
             <p className="text-sm text-ink/60 mt-2 leading-relaxed">
-              Explore architect-designed workspace settings. Hover or tap the numbered tags on any piece in the setting to reveal instant details, pricing, and 1-click cart addition.
+              Tap a product marker to see its details, price and shopping options.
             </p>
           </div>
 
@@ -117,15 +107,15 @@ export function ShoppableRoomHotspots() {
           <div className="space-y-4 pt-1">
             {/* Feature 1: BESO Legacy */}
             <div className="p-4 sm:p-5 rounded-[1.8rem] border border-white/80 dark:border-white/15 bg-gradient-to-br from-white/75 via-white/55 to-[#FFF7EC]/40 dark:from-white/10 dark:via-white/5 dark:to-transparent backdrop-blur-xl shadow-[0_16px_40px_rgba(79,49,20,0.08),_inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.4)] flex gap-4 items-start transition-all hover:translate-y-[-2px] group">
-              <div className="w-11 h-11 rounded-full border border-white/90 dark:border-white/20 bg-white/70 dark:bg-white/15 text-accent flex items-center justify-center shrink-0 shadow-sm font-black text-xs">
+              <div className="w-11 h-11 rounded-full border border-white/90 dark:border-white/20 bg-white/70 dark:bg-white/15 text-accent accent-icon flex items-center justify-center shrink-0 shadow-sm font-black text-xs">
                 2019
               </div>
               <div className="min-w-0">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-ink">
-                  Legacy of BESO Furniture
+                  BESO Furniture
                 </h3>
                 <p className="text-xs text-ink/70 dark:text-ink/65 mt-1 leading-relaxed">
-                  Crafting contract-grade executive furniture since 2019. Trusted by 10,000+ corporate offices, founder cabins, and enterprise headquarters across India.
+                  Office furniture from Hyderabad since 2019.
                 </p>
               </div>
             </div>
@@ -139,10 +129,10 @@ export function ShoppableRoomHotspots() {
               </div>
               <div className="min-w-0">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-ink">
-                  PAN-India White-Glove Delivery
+                  Delivery across India
                 </h3>
                 <p className="text-xs text-ink/70 dark:text-ink/65 mt-1 leading-relaxed">
-                  Zero-transit damage guarantee to all 28 states. Includes doorstep delivery, professional unboxing, and on-site assembly by certified furniture technicians.
+                  Contact us for delivery and assembly options.
                 </p>
               </div>
             </div>
@@ -181,7 +171,7 @@ export function ShoppableRoomHotspots() {
           <div className="relative rounded-[2rem] overflow-hidden border border-line/10 shadow-2xl bg-[#0e1114] aspect-[16/9] w-full group select-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={room.image}
+              loading="lazy" decoding="async" src={room.image}
               alt={room.title}
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.01]"
             />
@@ -269,7 +259,13 @@ export function ShoppableRoomHotspots() {
                         <div className="w-16 h-16 rounded-xl bg-white/5 overflow-hidden shrink-0 border border-white/10">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
-                            src={product.image?.startsWith('/') ? product.image : `/${product.image}`}
+                            loading="lazy" decoding="async" src={
+                              product.image?.startsWith('http://') ||
+                              product.image?.startsWith('https://') ||
+                              product.image?.startsWith('/')
+                                ? product.image
+                                : `/${product.image}`
+                            }
                             alt={product.name}
                             className="w-full h-full object-cover"
                           />
@@ -296,7 +292,7 @@ export function ShoppableRoomHotspots() {
                         <button
                           type="button"
                           onClick={() => addToCart(product, 1)}
-                          className="py-2 px-3 rounded-xl bg-accent text-white text-[11px] font-extrabold tracking-wider hover:opacity-95 active:scale-95 transition-all text-center shadow-md shadow-accent/25"
+                          className="py-2 px-3 rounded-xl bg-accent text-white dark:bg-ink dark:text-app dark:shadow-none text-[11px] font-extrabold tracking-wider hover:opacity-95 active:scale-95 transition-all text-center shadow-md shadow-accent/25"
                         >
                           + Add to Cart
                         </button>

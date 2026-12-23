@@ -2,40 +2,37 @@
 
 import { useEffect, useRef } from 'react';
 
-/**
- * High-performance scroll-progress bar pinned to the top of the viewport.
- * Uses direct DOM manipulation with hardware-accelerated scaleX inside rAF
- * to eliminate React re-renders and avoid expensive DOM layout reflows.
- */
 export function ScrollProgress() {
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let ticking = false;
-
+    const bar = barRef.current;
+    const root = document.documentElement;
+    if (!bar) return;
+    let frame = 0;
+    let max = 0;
     const update = () => {
-      ticking = false;
-      const el = barRef.current;
-      if (!el) return;
-      const h = document.documentElement;
-      const max = h.scrollHeight - h.clientHeight;
-      const progress = max > 0 ? Math.min(1, Math.max(0, h.scrollTop / max)) : 0;
-      el.style.transform = `scaleX(${progress.toFixed(4)})`;
+      frame = 0;
+      const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
     };
-
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(update);
-        ticking = true;
-      }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
-
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    const measure = () => {
+      max = root.scrollHeight - root.clientHeight;
+      schedule();
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', measure, { passive: true });
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', measure);
     };
   }, []);
 

@@ -149,7 +149,11 @@ export function ViewInYourRoom({
                     exposure: '1',
                     'environment-image': 'neutral',
                     'touch-action': 'pan-y',
-                    poster: poster ? `/${poster.replace(/^\//, '')}` : undefined,
+                    poster: poster
+                      ? poster.startsWith('http://') || poster.startsWith('https://') || poster.startsWith('/')
+                        ? poster
+                        : `/${poster}`
+                      : undefined,
                     style: { width: '100%', height: '100%' },
                   } as Record<string, unknown>,
                   createElement(

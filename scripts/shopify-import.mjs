@@ -22,13 +22,55 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ASSETS = join(__dirname, '../public');
 
 const SHOP = process.env.SHOPIFY_SHOP;
-const TOKEN = process.env.SHOPIFY_TOKEN;
-const only = process.argv.find((a) => a.startsWith('--only='))?.split('=')[1];
+let TOKEN = process.env.SHOPIFY_TOKEN || process.env.SHOPIFY_ADMIN_TOKEN || '';
+
+function parseOnlyList(argv) {
+  const eqArg = argv.find((a) => a.startsWith('--only='));
+  let raw = eqArg ? eqArg.slice('--only='.length) : '';
+  if (!raw) {
+    const idx = argv.indexOf('--only');
+    if (idx >= 0 && argv[idx + 1] && !argv[idx + 1].startsWith('--')) {
+      raw = argv[idx + 1];
+    }
+  }
+  const list = raw
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return list.length ? list : null;
+}
+
+const onlyList = parseOnlyList(process.argv);
 const dryRun = process.argv.includes('--dry-run');
 const justMedia = process.argv.includes('--media');
 
-if (!SHOP || !TOKEN) {
-  console.error('Missing SHOPIFY_SHOP or SHOPIFY_TOKEN env vars.');
+if (!SHOP) {
+  console.error('Missing SHOPIFY_SHOP env var.');
+  process.exit(1);
+}
+if (!TOKEN && process.env.SHOPIFY_CLIENT_ID && process.env.SHOPIFY_CLIENT_SECRET) {
+  try {
+    const res = await fetch(`https://${SHOP}/admin/oauth/access_token`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        client_id: process.env.SHOPIFY_CLIENT_ID,
+        client_secret: process.env.SHOPIFY_CLIENT_SECRET,
+        grant_type: 'client_credentials',
+      }),
+    });
+    const body = await res.json();
+    if (!res.ok || !body.access_token) {
+      throw new Error(`Shopify client-credentials token failed: ${JSON.stringify(body).slice(0, 300)}`);
+    }
+    TOKEN = body.access_token;
+  } catch (error) {
+    console.error(error.message || error);
+    process.exit(1);
+  }
+}
+if (!TOKEN) {
+  console.error('Missing SHOPIFY_TOKEN (or SHOPIFY_CLIENT_ID + SHOPIFY_CLIENT_SECRET) env vars.');
   process.exit(1);
 }
 
@@ -108,13 +150,23 @@ function toVariant(p) {
 
 async function attachImageREST(productId, p) {
   const local = join(ASSETS, p.image);
-  if (!existsSync(local)) return null;
   const pid = String(productId).includes('gid://') ? String(productId).split('/').pop() : String(productId);
-  const src = `https://beso-store-v2.vercel.app/${p.image}`;
+  const filename = p.image.split('/').pop();
+  let imagePayload;
+  if (existsSync(local)) {
+    // Base64 upload avoids needing the site deployed first.
+    imagePayload = {
+      attachment: readFileSync(local).toString('base64'),
+      filename,
+      alt: p.name,
+    };
+  } else {
+    imagePayload = { src: `https://beso-store-v2.vercel.app/${p.image}`, alt: p.name };
+  }
   const res = await fetch(`https://${SHOP}/admin/api/2025-01/products/${pid}/images.json`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Shopify-Access-Token': TOKEN },
-    body: JSON.stringify({ image: { src } }),
+    body: JSON.stringify({ image: imagePayload }),
   });
   if (!res.ok) { const b = await res.json().catch(() => ({})); console.log('   [media]', JSON.stringify(b.errors || b).slice(0, 120)); return null; }
   const b = await res.json();
@@ -128,7 +180,7 @@ async function stagedUpload(product, p) {
 async function main() {
   let done = 0;
   for (const p of products) {
-    if (only && p.slug !== only) continue;
+    if (onlyList && !onlyList.includes(p.slug)) continue;
     const product = toProduct(p);
     if (process.argv.includes('--variants')) {
       // Existing product: find by handle, update first variant price, publish

@@ -1,5 +1,36 @@
 # Shopify Integration — BESO Store
 
+> **Current status (2026-12-18):** The dev store
+> `beso-furniture-dev.myshopify.com` is connected again. Using the OpenCLI
+> extension we retrieved the `BESO Catalog Sync` app client credentials, got a
+> fresh Admin token via the client-credentials grant, and set
+> `SHOPIFY_SHOP`, `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET`,
+> `SHOPIFY_ADMIN_TOKEN`, `SHOPIFY_WEBHOOK_SECRET`, and
+> `SHOPIFY_WEBHOOK_BASE_URL` in Vercel (Production + Development). The server
+> now auto-refreshes the 24h Admin token from the client credentials.
+>
+> **Live verified:** `/api/shopify-products` returns 88 products from Shopify
+> CDN; `/api/shopify-checkout` resolves `MK-D0132` to a Shopify variant
+> (`checkoutUrl` still null until a Storefront API token + paid store are in
+> place). Webhooks registered: `orders/create`, `orders/cancelled`,
+> `orders/fulfilled`, `orders/partially_fulfilled`. 17 smart collections were
+> created. The 9 L-shape table products from `beso_products.pdf` are imported
+> into Shopify (ACTIVE, SKU, price, images) and are now the **only active
+> catalogue**. The 79 legacy products are set to DRAFT in Shopify and hidden
+> from the website product section. Home page sections feature 3 main products:
+> MK-D0132, ZW-B32M, and D0132 Dark Grey + Walnut.
+>
+> **Client product dashboard:** the website now reads active Shopify products
+> live on each request (no cache) through `src/lib/store-catalog.ts`. The client adds/edits
+> products in **Shopify Admin → Products**, tags them with the category +
+> subcategory, and sets status Active. See `docs/INTEGRATIONS.md` §6.1 for the
+> exact tag and description/spec format. Draft products are hidden from the site.
+>
+> **Still needed:** Zoho Books credentials, Shiprocket credentials,
+> Resend/SendGrid API key, Storefront API token, Razorpay/Shopify Payments
+> setup, and app IDs for Judge.me/Tidio/Klaviyo/GA4/Meta Pixel. Full details in
+> [`docs/INTEGRATIONS.md`](./docs/INTEGRATIONS.md).
+
 Status: **account authenticated** (krishnananantha754@gmail.com, own account for
 client transfer later). Store creation pending passkey enrollment (one manual
 click in the browser) — then API credentials unlock everything below.

@@ -44,10 +44,10 @@ export function HomeTestimonials() {
           Client Testimonials
         </span>
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-ink tracking-tight">
-          Trusted by Architects &amp; Enterprises
+          Customer feedback
         </h2>
         <p className="text-sm text-ink/50 max-w-lg mx-auto">
-          Over 10,000 workstations configured and tested across corporate headquarters, studios, and executive homes.
+          
         </p>
       </div>
 
@@ -55,7 +55,7 @@ export function HomeTestimonials() {
         {testimonials.map((t) => (
           <div
             key={t.id}
-            className="relative p-8 rounded-3xl border border-white/80 dark:border-white/15 bg-gradient-to-br from-white/80 via-white/60 to-[#FFF7EC]/40 dark:from-[#1D140D]/90 dark:via-[#160E08]/85 dark:to-[#0E0905]/90 backdrop-blur-2xl shadow-[0_20px_50px_rgba(79,49,20,0.08),_inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.55),_inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-accent/50 dark:hover:border-accent/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-6 group overflow-hidden"
+            className="relative p-8 rounded-3xl border border-white/80 dark:border-white/15 bg-gradient-to-br from-white/80 via-white/60 to-[#FFF7EC]/40 dark:from-surface/90 dark:via-surfaceSubtle/85 dark:to-app/90 backdrop-blur-2xl shadow-[0_20px_50px_rgba(79,49,20,0.08),_inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.55),_inset_0_1px_0_rgba(255,255,255,0.12)] hover:border-accent/50 dark:hover:border-accent/40 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between space-y-6 group overflow-hidden"
           >
             <div
               className="absolute top-0 right-0 w-32 h-32 pointer-events-none rounded-full blur-2xl opacity-0 group-hover:opacity-40 transition-opacity duration-500"

@@ -24,6 +24,7 @@ export function ScrollFX() {
       els = [...document.querySelectorAll('[data-fx]')];
     };
     collect();
+    if (!els.length) return;
 
     const tick = () => {
       raf.current = null;

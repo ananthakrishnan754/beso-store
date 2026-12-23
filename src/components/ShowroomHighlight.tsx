@@ -2,30 +2,39 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { useVisibleMotion } from './useVisibleMotion';
 
 export function ShowroomHighlight() {
-  // Dual-video crossfade state
   const [activeClip, setActiveClip] = useState<'A' | 'B'>('A');
-  const videoRefA = useRef<HTMLVideoElement | null>(null);
-  const videoRefB = useRef<HTMLVideoElement | null>(null);
+  const videoRefA = useRef<HTMLVideoElement>(null);
+  const videoRefB = useRef<HTMLVideoElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const canPlay = useVisibleMotion(stageRef);
 
-  // Crossfade interval: 8 seconds per clip
   useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveClip((prev) => {
-        const next = prev === 'A' ? 'B' : 'A';
-        if (next === 'A' && videoRefA.current) {
-          videoRefA.current.currentTime = 0;
-          videoRefA.current.play().catch(() => {});
-        } else if (next === 'B' && videoRefB.current) {
-          videoRefB.current.currentTime = 0;
-          videoRefB.current.play().catch(() => {});
-        }
-        return next;
-      });
-    }, 8000);
+    const current = activeClip === 'A' ? videoRefA.current : videoRefB.current;
+    const previous = activeClip === 'A' ? videoRefB.current : videoRefA.current;
+    if (!canPlay) {
+      current?.pause();
+      previous?.pause();
+      return;
+    }
+    current?.play().catch(() => {});
+    const pausePrevious = window.setTimeout(() => previous?.pause(), 400);
+    const nextClip = window.setTimeout(() => setActiveClip(activeClip === 'A' ? 'B' : 'A'), 8000);
+    return () => {
+      clearTimeout(pausePrevious);
+      clearTimeout(nextClip);
+    };
+  }, [canPlay, activeClip]);
 
-    return () => clearInterval(interval);
+  useEffect(() => {
+    const first = videoRefA.current;
+    const second = videoRefB.current;
+    return () => {
+      first?.pause();
+      second?.pause();
+    };
   }, []);
 
   return (
@@ -42,16 +51,16 @@ export function ShowroomHighlight() {
         {/* Content Column */}
         <div className="lg:col-span-7 space-y-6 z-10">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-ink tracking-tight leading-tight">
-            Touch, Test &amp; Feel the <span className="text-gradient">Ergonomics</span>
+            Visit our <span className="text-gradient">showroom</span>
           </h2>
 
           <p className="text-sm sm:text-base text-ink/65 leading-relaxed max-w-xl">
-            Experience our full line of BIFMA-certified executive chairs and dual-motor sit-stand desks in person. Our ergonomics specialists are available for posture assessments and personalized setups.
+            Explore chairs, desks and finishes in person. Our team can help you choose furniture for your workspace.
           </p>
 
           <div className="space-y-4 pt-2">
             {/* Hyderabad Flagship */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-[#1A120B]/85 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-[0_12px_28px_rgba(0,0,0,0.06),_inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.4),_inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-accent/40 hover:-translate-y-0.5 transition-all flex items-start gap-4">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-surface/85 border border-white/80 dark:border-white/15 shadow-[0_12px_28px_rgba(0,0,0,0.06),_inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.4),_inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-accent/40 hover:-translate-y-0.5 transition-all flex items-start gap-4">
               <span className="text-2xl mt-0.5">📍</span>
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
@@ -70,7 +79,7 @@ export function ShowroomHighlight() {
             </div>
 
             {/* Hyderabad Warehouse & Logistics */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-[#1A120B]/85 border border-white/80 dark:border-white/15 backdrop-blur-xl shadow-[0_12px_28px_rgba(0,0,0,0.06),_inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.4),_inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-accent/40 hover:-translate-y-0.5 transition-all flex items-start gap-4">
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-surface/85 border border-white/80 dark:border-white/15 shadow-[0_12px_28px_rgba(0,0,0,0.06),_inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.4),_inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-accent/40 hover:-translate-y-0.5 transition-all flex items-start gap-4">
               <span className="text-2xl mt-0.5">🏢</span>
               <div className="space-y-1">
                 <h4 className="font-extrabold text-sm text-ink">Hyderabad Warehouse &amp; Logistics Hub</h4>
@@ -106,17 +115,17 @@ export function ShowroomHighlight() {
 
         {/* Right side: Dual-Video Loop Player with Smooth Crossfade */}
         <div className="lg:col-span-5 relative z-10 flex justify-center">
-          <div className="w-full max-w-md rounded-3xl overflow-hidden border border-line/15 shadow-2xl relative bg-[#0b0e12] aspect-[4/5]">
+          <div ref={stageRef} className="w-full max-w-md rounded-3xl overflow-hidden border border-line/15 shadow-2xl relative bg-[#0b0e12] aspect-[4/5]">
             {/* Video Clip A */}
             <video
               ref={videoRefA}
               src="/assets/videos/showroom-tour-1.mp4"
               poster="/assets/images/editorial-workspace.jpg"
-              autoPlay
+              preload="none"
               muted
               playsInline
               loop
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[350ms] ${
                 activeClip === 'A' ? 'opacity-100 z-10' : 'opacity-0 z-0'
               }`}
             />
@@ -126,11 +135,11 @@ export function ShowroomHighlight() {
               ref={videoRefB}
               src="/assets/videos/showroom-tour-2.mp4"
               poster="/assets/images/beso-curated-executive-suite.jpg"
-              autoPlay
+              preload="none"
               muted
               playsInline
               loop
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-[350ms] ${
                 activeClip === 'B' ? 'opacity-100 z-10' : 'opacity-0 z-0'
               }`}
             />

@@ -10,7 +10,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 pt-12 pb-2">
         <span className="footer-logo block" role="img" aria-label="BESO" />
         <p className="mt-3 text-xs text-ink/40 max-w-md">
-          BESO — a brand by Furniture Space. Premium ergonomic chairs, sit-stand
+          BESO — a brand by Furniture Space. Office chairs, sit-stand
           desks, and executive furniture in Hyderabad, with a flagship showroom
           and a 12,000 sq ft warehouse. Bulk B2B procurement supported.
         </p>

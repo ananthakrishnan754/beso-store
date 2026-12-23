@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
-import products from '@/data/products.json';
+import { getCatalogProducts } from '@/lib/catalog';
 
 function formatPrice(amount: number) {
   return new Intl.NumberFormat('en-IN', {
@@ -29,9 +29,6 @@ interface FlagshipSlide {
   originalPrice?: number;
   image: string;
   fallbackImage: string;
-  badge: string;
-  rating: number;
-  reviews: number;
   slug: string;
   desc: string;
   specs: { label: string; value: string }[];
@@ -40,333 +37,277 @@ interface FlagshipSlide {
 
 const FLAGSHIP_SLIDES: FlagshipSlide[] = [
   {
-    id: 7,
+    id: 80,
     index: 0,
-    name: 'BESO Crown Executive Chair',
-    tagline: '3D Ergonomic Mesh · Active Lumbar Architecture',
-    price: 24990,
-    originalPrice: 29990,
-    image: '/assets/images/flagship-crown.png',
-    fallbackImage: '/assets/images/products/executive-chair-07.jpg',
-    badge: 'Flagship Ergonomic',
-    rating: 4.9,
-    reviews: 32,
-    slug: 'beso-crown-executive-chair',
-    desc: 'Engineered with aerospace-grade synchro-tilt, calibrated lumbar compression, and breathable elastomeric mesh for 14+ hours of uninterrupted executive focus.',
+    name: 'L Shape 10.5ft Table — MK-D0132',
+    tagline: 'MDF Board · 2 Side Storage · Socket Box',
+    price: 32990,
+    image: '/assets/images/products/l-shape-table-mk-d0132.webp',
+    fallbackImage: '/assets/images/products/l-shape-table-mk-d0132-showroom.jpg',
+    slug: 'l-shape-table-mk-d0132',
+    desc: 'Brown and grey L-shaped table with MDF board, PVC lamination, storage on both sides and a socket box.',
     specs: [
-      { label: 'Tilt Mechanism', value: 'Multi-Lock Synchro 135°' },
-      { label: 'Lumbar System', value: 'Dynamic Adaptive Spring' },
-      { label: 'Armrests', value: '4D Metallic Core Pivot' },
-      { label: 'Base & Cylinder', value: 'Class-4 BIFMA Certified' },
+      { label: 'Model', value: 'MK-D0132' },
+      { label: 'Dimensions', value: '3200 × 2200 × 760 mm' },
+      { label: 'Colour', value: 'Brown + Grey' },
+      { label: 'Features', value: '2 Side Storage + Socket Box' },
     ],
     featureSpecs: [
-      { icon: '◬', highlight: 'Multi-Lock 135°', sub: 'Synchro Recline', category: 'TILT CHASSIS' },
-      { icon: '◎', highlight: 'Dynamic Spring', sub: 'Active Compression', category: 'LUMBAR' },
-      { icon: '▱', highlight: '4D Metallic', sub: 'Omni Pivot Core', category: 'ARMRESTS' },
-      { icon: '♢', highlight: 'Class-4 Core', sub: 'BIFMA Certified', category: 'HYDRAULICS' },
+      { icon: '▭', highlight: '3200 × 2200', sub: '760 mm height', category: 'DIMENSIONS' },
+      { icon: '▱', highlight: '2 Side Storage', sub: 'Built-in storage', category: 'STORAGE' },
+      { icon: '◎', highlight: 'Socket Box', sub: 'Power access', category: 'POWER' },
+      { icon: '♢', highlight: 'MDF + PVC', sub: 'Lamination finish', category: 'MATERIAL' },
     ],
   },
   {
-    id: 21,
+    id: 84,
     index: 1,
-    name: 'BESO FlexRise Smart Desk',
-    tagline: 'Dual-Motor Standing Desk · Anti-Collision Gyro',
-    price: 38990,
-    originalPrice: 45990,
-    image: '/assets/images/flagship-flexrise.png',
-    fallbackImage: '/assets/images/products/executive-table-01.jpg',
-    badge: 'Ergo Innovation',
-    rating: 4.8,
-    reviews: 19,
-    slug: 'beso-flexrise-height-adjustable-table',
-    desc: 'Whisper-quiet dual electric columns capable of lifting 140kg with millimeter precision. 4 programmable memory presets and automated sedentary reminders.',
+    name: 'L Shape 10.5ft Table — ZW-B32M',
+    tagline: 'L-Shape 10.5ft Table · Brown + Cream',
+    price: 32990,
+    image: '/assets/images/products/l-shape-table-zw-b32m.webp',
+    fallbackImage: '/assets/images/products/l-shape-table-zw-b32m.png',
+    slug: 'l-shape-table-zw-b32m',
+    desc: 'Brown and cream L-shaped 10.5 ft executive table.',
     specs: [
-      { label: 'Motor System', value: 'Dual Silent (<45 dB)' },
-      { label: 'Height Stroke', value: '650 mm – 1300 mm' },
-      { label: 'Payload Capacity', value: '140 kg Heavy Duty' },
-      { label: 'Control Panel', value: 'OLED Touch + USB-C' },
+      { label: 'Model', value: 'ZW-B32M' },
+      { label: 'Dimensions', value: '3200 × 2125 × 760 mm' },
+      { label: 'Colour', value: 'Brown + Cream' },
+      { label: 'Format', value: 'L-Shape 10.5ft Table' },
     ],
     featureSpecs: [
-      { icon: '⚡', highlight: 'Dual Silent', sub: '<45 dB Whispers', category: 'MOTOR' },
-      { icon: '↕', highlight: '650–1300 mm', sub: 'Millimeter Stroke', category: 'STROKE' },
-      { icon: '△', highlight: '140 kg Heavy', sub: 'Zero-Wobble Core', category: 'PAYLOAD' },
-      { icon: '◫', highlight: 'OLED Memory', sub: '4 Touch Presets', category: 'CONTROLLER' },
+      { icon: '▭', highlight: '3200 × 2125', sub: '760 mm height', category: 'DIMENSIONS' },
+      { icon: '◈', highlight: 'Brown + Cream', sub: 'Colour combination', category: 'COLOUR' },
+      { icon: '◫', highlight: 'L-Shape 10.5ft', sub: 'Table shape', category: 'FORMAT' },
+      { icon: '♢', highlight: 'ZW-B32M', sub: 'Model code', category: 'MODEL' },
     ],
   },
   {
-    id: 4,
+    id: 86,
     index: 2,
-    name: 'BESO Prestige Executive Chair',
-    tagline: 'Full-Grain Italian Nappa Leather · Polished Chrome Core',
-    price: 34990,
-    originalPrice: 42990,
-    image: '/assets/images/flagship-prestige.png',
-    fallbackImage: '/assets/images/products/executive-chair-04.jpg',
-    badge: 'Director Suite',
-    rating: 4.9,
-    reviews: 24,
-    slug: 'beso-prestige-executive-chair',
-    desc: 'Hand-upholstered in genuine top-grain Nappa leather with high-resilience moulded cold-cure foam and solid die-cast aluminum cantilever detailing.',
+    name: 'L Shape 10.5ft Table — D0132 Dark Grey + Walnut',
+    tagline: 'L-Shape 10.5ft Table · Dark Grey + Walnut',
+    price: 32990,
+    image: '/assets/images/products/l-shape-table-d0132-dark-grey-walnut.webp',
+    fallbackImage: '/assets/images/products/l-shape-table-d0132-dark-grey-walnut.png',
+    slug: 'l-shape-table-d0132-dark-grey-walnut',
+    desc: 'Dark grey and walnut L-shaped 10.5 ft executive table.',
     specs: [
-      { label: 'Leather Grade', value: 'Top-Grain Italian Nappa' },
-      { label: 'Foam Density', value: '65 kg/m³ Cold-Cure' },
-      { label: 'Chassis', value: 'Die-Cast Polished Alloy' },
-      { label: 'Warranty', value: '7 Years Comprehensive' },
+      { label: 'Model', value: 'D0132' },
+      { label: 'Dimensions', value: '3200 × 2300 × 750 mm' },
+      { label: 'Colour', value: 'Dark Grey + Walnut' },
+      { label: 'Format', value: 'L-Shape 10.5ft Table' },
     ],
     featureSpecs: [
-      { icon: '♧', highlight: 'Top-Grain', sub: 'Italian Nappa', category: 'LEATHER' },
-      { icon: '▱', highlight: '65 kg/m³', sub: 'Cold-Cure Foam', category: 'FOAM DENSITY' },
-      { icon: '△', highlight: 'Die-Cast Alloy', sub: 'Polished Cantilever', category: 'CHASSIS' },
-      { icon: '♢', highlight: '7 Years', sub: 'Comprehensive', category: 'WARRANTY' },
+      { icon: '▭', highlight: '3200 × 2300', sub: '750 mm height', category: 'DIMENSIONS' },
+      { icon: '◈', highlight: 'Dark Grey + Walnut', sub: 'Colour combination', category: 'COLOUR' },
+      { icon: '◫', highlight: 'L-Shape 10.5ft', sub: 'Table shape', category: 'FORMAT' },
+      { icon: '♢', highlight: 'D0132', sub: 'Model code', category: 'MODEL' },
     ],
   },
 ];
 
+const DESKTOP_SHOWCASE = '(min-width: 1280px) and (min-height: 720px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+const clampProgress = (value: number) => Math.min(1, Math.max(0, value));
+const easeProgress = (value: number) => {
+  const t = clampProgress(value);
+  return t * t * (3 - 2 * t);
+};
+
 export function FeaturedSlideOverShowcase() {
   const { addToCart, isInWishlist, toggleWishlist, isInCompare, toggleCompare } = useCart();
-  const all = products as any[];
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  const card0Ref = useRef<HTMLDivElement>(null);
-  const card1Ref = useRef<HTMLDivElement>(null);
-  const card2Ref = useRef<HTMLDivElement>(null);
+  const all = React.useMemo(() => getCatalogProducts(), []);
+  const sectionRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
-
+  const navigationRef = useRef<(index: number) => void>(() => {});
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
-  const lastActiveIdx = useRef(0);
 
-  const slides = FLAGSHIP_SLIDES;
-
-  // High-performance physics-interpolated (lerp) scroll handler
-  // Transforms discrete mouse-wheel notches into a buttery-smooth 60/120fps glide
   useEffect(() => {
-    let targetProgress = 0;
-    let smoothProgress = 0;
-    let animId: number | null = null;
-    let isRunning = false;
+    const section = sectionRef.current;
+    const sticky = stickyRef.current;
+    const track = trackRef.current;
+    if (!section || !sticky || !track) return;
 
-    const smoothStep = (t: number) => t * t * (3 - 2 * t);
+    const cards = Array.from(track.children) as HTMLDivElement[];
+    const media = window.matchMedia(DESKTOP_SHOWCASE);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    let start = 0;
+    let span = 1;
+    let progress = 0;
+    let lastTime = 0;
+    let active = -1;
 
-    const render = (progress: number) => {
-      // Active slide indicator pill (only triggers state when changed)
-      const newIdx = progress < 0.38 ? 0 : progress < 0.72 ? 1 : 2;
-      if (newIdx !== lastActiveIdx.current) {
-        lastActiveIdx.current = newIdx;
-        setActiveSlideIdx(newIdx);
-      }
-
-      // Smooth progress bar (hardware-accelerated scaleX)
+    const updateIndicator = (index: number, amount: number) => {
       if (progressBarRef.current) {
-        progressBarRef.current.style.transform = `scaleX(${progress.toFixed(4)})`;
+        progressBarRef.current.style.transform = 'scaleX(' + amount.toFixed(3) + ')';
       }
-
-      // Card 0: scale down slightly & fade
-      if (card0Ref.current) {
-        const s0Scale = progress > 0.05 ? Math.max(0.92, 1 - progress * 0.12) : 1;
-        const s0Opacity = progress > 0.35 ? Math.max(0.12, 1 - (progress - 0.35) * 1.6) : 1;
-        card0Ref.current.style.transform = `translate3d(0, 0, 0) scale3d(${s0Scale.toFixed(4)}, ${s0Scale.toFixed(4)}, 1)`;
-        card0Ref.current.style.opacity = `${s0Opacity.toFixed(4)}`;
-      }
-
-      // Card 1: slides UP into view with buttery smooth smoothstep translation
-      if (card1Ref.current) {
-        const p1 = Math.max(0, Math.min(1, (progress - 0.08) / 0.42));
-        const ease1 = smoothStep(p1);
-        const s1Y = (1 - ease1) * 102;
-        const s1Scale = progress > 0.48 ? Math.max(0.93, 1 - (progress - 0.48) * 0.1) : 1;
-        const s1Opacity = progress > 0.75 ? Math.max(0.12, 1 - (progress - 0.75) * 1.6) : 1;
-        card1Ref.current.style.transform = `translate3d(0, ${s1Y.toFixed(2)}%, 0) scale3d(${s1Scale.toFixed(4)}, ${s1Scale.toFixed(4)}, 1)`;
-        card1Ref.current.style.opacity = `${s1Opacity.toFixed(4)}`;
-      }
-
-      // Card 2: slides UP into view with buttery smooth smoothstep translation
-      if (card2Ref.current) {
-        const p2 = Math.max(0, Math.min(1, (progress - 0.50) / 0.45));
-        const ease2 = smoothStep(p2);
-        const s2Y = (1 - ease2) * 102;
-        card2Ref.current.style.transform = `translate3d(0, ${s2Y.toFixed(2)}%, 0)`;
-      }
+      if (index === active) return;
+      active = index;
+      setActiveSlideIdx(index);
+      cards.forEach((card, i) => {
+        card.inert = media.matches && i !== index;
+      });
     };
 
-    const loop = () => {
-      const diff = targetProgress - smoothProgress;
-      if (Math.abs(diff) > 0.0002) {
-        // Snappy, silky exponential lerp damping (0.18) for zero-lag organic glide
-        smoothProgress += diff * 0.18;
-        render(smoothProgress);
-        animId = requestAnimationFrame(loop);
-      } else {
-        smoothProgress = targetProgress;
-        render(smoothProgress);
-        isRunning = false;
-        animId = null;
-      }
+    const renderDesktop = (amount: number) => {
+      const first = easeProgress((amount - 0.04) / 0.44);
+      const second = easeProgress((amount - 0.52) / 0.44);
+      const positions = [0, (1 - first) * 100, (1 - second) * 100];
+      const visible = [first < 1, first > 0 && second < 1, second > 0];
+      cards.forEach((card, i) => {
+        const transform = 'translate3d(0,' + positions[i].toFixed(2) + '%,0)';
+        if (card.style.transform !== transform) card.style.transform = transform;
+        const visibility = visible[i] ? 'visible' : 'hidden';
+        if (card.style.visibility !== visibility) card.style.visibility = visibility;
+      });
+      updateIndicator(second >= 0.5 ? 2 : first >= 0.5 ? 1 : 0, amount);
     };
 
-    const onScrollOrResize = (immediate = false) => {
-      const el = sectionRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      if (rect.bottom < -100 || rect.top > vh + 100) return;
+    const measure = () => {
+      if (!media.matches) return;
+      const top = parseFloat(getComputedStyle(sticky).top) || 0;
+      start = section.getBoundingClientRect().top + window.scrollY - top;
+      span = Math.max(1, section.offsetHeight - sticky.offsetHeight);
+    };
 
-      const totalScrollable = el.offsetHeight - vh;
-      if (totalScrollable <= 0) return;
-      const currentScroll = -rect.top;
-      targetProgress = Math.max(0, Math.min(1, currentScroll / totalScrollable));
+    const renderSwipe = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const amount = max > 0 ? clampProgress(track.scrollLeft / max) : 0;
+      updateIndicator(Math.round(amount * (cards.length - 1)), amount);
+    };
 
-      if (immediate) {
-        smoothProgress = targetProgress;
-        render(smoothProgress);
+    const tick = (time: number) => {
+      frame = 0;
+      if (!media.matches) {
+        renderSwipe();
         return;
       }
+      const target = clampProgress((window.scrollY - start) / span);
+      const delta = target - progress;
+      if (Math.abs(delta) < 0.002 || document.hidden) {
+        progress = target;
+        lastTime = 0;
+        renderDesktop(progress);
+        return;
+      }
+      const elapsed = lastTime ? Math.min(50, time - lastTime) : 16;
+      lastTime = time;
+      progress += delta * (1 - Math.exp(-elapsed / 48));
+      renderDesktop(progress);
+      frame = requestAnimationFrame(tick);
+    };
 
-      if (!isRunning) {
-        isRunning = true;
-        animId = requestAnimationFrame(loop);
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+    const onPageScroll = () => {
+      if (!media.matches) return;
+      const target = clampProgress((window.scrollY - start) / span);
+      if (Math.abs(target - progress) > 0.0001) schedule();
+    };
+    const onTrackScroll = () => {
+      if (!media.matches) schedule();
+    };
+    const resize = () => {
+      measure();
+      schedule();
+    };
+    const configure = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      lastTime = 0;
+      active = -1;
+      cards.forEach(card => {
+        card.style.removeProperty('transform');
+        card.style.removeProperty('visibility');
+        card.inert = false;
+      });
+      if (media.matches) {
+        track.scrollLeft = 0;
+        measure();
+        progress = clampProgress((window.scrollY - start) / span);
+        renderDesktop(progress);
+      } else {
+        renderSwipe();
       }
     };
 
-    onScrollOrResize(true);
-    const scrollHandler = () => onScrollOrResize(false);
-    window.addEventListener('scroll', scrollHandler, { passive: true });
-    window.addEventListener('resize', scrollHandler, { passive: true });
+    navigationRef.current = (index) => {
+      const behavior = reducedMotion.matches ? 'auto' : 'smooth';
+      if (media.matches) {
+        measure();
+        window.scrollTo({ top: start + span * index / (cards.length - 1), behavior });
+      } else {
+        track.scrollTo({ left: cards[index].offsetLeft, behavior });
+      }
+    };
+
+    configure();
+    const observer = new ResizeObserver(resize);
+    observer.observe(section);
+    observer.observe(document.body);
+    media.addEventListener('change', configure);
+    window.addEventListener('scroll', onPageScroll, { passive: true });
+    window.addEventListener('resize', resize, { passive: true });
+    track.addEventListener('scroll', onTrackScroll, { passive: true });
     return () => {
-      window.removeEventListener('scroll', scrollHandler);
-      window.removeEventListener('resize', scrollHandler);
-      if (animId) cancelAnimationFrame(animId);
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      media.removeEventListener('change', configure);
+      window.removeEventListener('scroll', onPageScroll);
+      window.removeEventListener('resize', resize);
+      track.removeEventListener('scroll', onTrackScroll);
     };
   }, []);
 
-  const scrollToSlide = (idx: number) => {
-    const el = sectionRef.current;
-    if (!el) return;
-    const targetOffset = el.offsetTop + (idx * 0.45) * (el.offsetHeight - window.innerHeight);
-    window.scrollTo({ top: targetOffset, behavior: 'smooth' });
-  };
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative w-full h-[320vh] border-t border-line/10 bg-app select-none"
-    >
-      {/* ─── Sticky Viewport (Pinned below fixed navbar so header never overlaps) ─── */}
-      <div className="sticky top-[72px] sm:top-[84px] h-[calc(100vh-72px)] sm:h-[calc(100vh-84px)] w-full flex flex-col justify-between pt-1 pb-3 sm:pb-4 px-4 sm:px-6 md:px-10 lg:px-16 overflow-hidden">
-        {/* Top Header with Glass Indicator & Navigation */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 z-40">
-          <div>
-            <span className="text-xs font-bold text-accent uppercase tracking-widest inline-flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-              Featured Showcase · Mouse Scroll-Driven Deck
-            </span>
-            <h2 className="text-xl sm:text-2xl md:text-3xl font-black text-ink tracking-tight mt-0.5">
-              The Flagship Engineering Line
-            </h2>
-          </div>
-
+    <section ref={sectionRef} className="showcase-section relative w-full border-t border-line/10 bg-app">
+      <div ref={stickyRef} className="showcase-sticky flex flex-col gap-3 pt-4 pb-4 px-4 sm:px-6 md:px-10 lg:px-16">
+        <div className="flex flex-wrap items-center justify-between gap-3 z-40">
+          <h2 className="home-showcase-heading text-xl sm:text-2xl md:text-3xl font-semibold text-ink tracking-tight">
+            Featured desks
+          </h2>
           <div className="flex items-center gap-4">
-            {/* Numbered Pills (01 / 02 / 03) in warm oak tone */}
-            <div className="flex items-center gap-1.5 p-1 rounded-full bg-[#F2EADC]/90 dark:bg-[#251E16]/90 backdrop-blur-md border border-[#E2D5C3] dark:border-[#3E3022] shadow-sm">
-              {slides.map((s, idx) => (
+            <div className="flex items-center gap-1.5 p-1 rounded-full bg-[#F2EADC] dark:bg-surface-2 border border-[#E2D5C3] dark:border-white/15 shadow-sm">
+              {FLAGSHIP_SLIDES.map((slide, index) => (
                 <button
-                  key={s.id}
+                  key={slide.id}
                   type="button"
-                  onClick={() => scrollToSlide(idx)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all ${
-                    activeSlideIdx === idx
-                      ? 'bg-ink text-app shadow-md scale-105'
-                      : 'text-ink/55 hover:text-ink hover:bg-surface'
-                  }`}
-                  aria-label={`Jump to slide 0${idx + 1}`}
+                  onClick={() => navigationRef.current(index)}
+                  className={'px-3.5 py-2 rounded-full text-xs font-mono font-bold transition-colors duration-150 ' +
+                    (activeSlideIdx === index
+                      ? 'showcase-active-slide bg-ink text-app shadow-sm'
+                      : 'text-ink/55 hover:text-ink hover:bg-surface')}
+                  aria-label={'Show desk ' + (index + 1)}
+                  aria-pressed={activeSlideIdx === index}
                 >
-                  0{idx + 1}
+                  0{index + 1}
                 </button>
               ))}
             </div>
-
-            {/* Continuous Progress Indicator Bar in warm golden oak */}
-            <div className="hidden sm:flex items-center gap-2 w-28 h-2 bg-[#F2EADC]/90 dark:bg-[#251E16]/90 backdrop-blur-md rounded-full overflow-hidden border border-[#E2D5C3] dark:border-[#3E3022] p-0.5">
-              <div
-                ref={progressBarRef}
-                className="h-full w-full bg-accent rounded-full origin-left will-change-transform"
-                style={{ transform: 'scaleX(0)' }}
-              />
+            <div className="hidden sm:flex w-28 h-2 bg-[#F2EADC] dark:bg-surface-2 rounded-full overflow-hidden border border-[#E2D5C3] dark:border-white/15 p-0.5">
+              <div ref={progressBarRef} className="h-full w-full bg-accent rounded-full origin-left" style={{ transform: 'scaleX(0)' }} />
             </div>
           </div>
         </div>
 
-        {/* ─── Card Deck Viewport: Glassmorphic Scandinavian Oak Cards ─── */}
-        <div className="relative flex-1 my-1.5 flex items-center justify-center min-h-0">
-          {/* ═══ SLIDE 0: BESO Crown ═══ */}
-          <div
-            ref={card0Ref}
-            className="absolute inset-0 flex flex-col lg:grid lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center justify-between lg:justify-center rounded-[2.2rem] p-4 sm:p-6 md:p-8 lg:p-10 overflow-y-auto lg:overflow-hidden bg-gradient-to-br from-white/80 via-white/60 to-[#FFF7EC]/45 dark:from-[#241A12]/85 dark:via-[#1B130E]/80 dark:to-[#140D08]/85 backdrop-blur-2xl -webkit-backdrop-blur-2xl border border-white/85 dark:border-white/15 shadow-[0_28px_80px_rgba(79,49,20,0.13),_inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.5),_inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-inset ring-white/80 dark:ring-white/10 will-change-transform"
-            style={{
-              zIndex: 10,
-              transform: 'scale3d(1, 1, 1)',
-              opacity: 1,
-              backfaceVisibility: 'hidden',
-              WebkitBackfaceVisibility: 'hidden',
-              isolation: 'isolate',
-            }}
-          >
-            <SlideContent
-              slide={slides[0]}
-              allProducts={all}
-              onAddToCart={addToCart}
-              isInWishlist={isInWishlist}
-              toggleWishlist={toggleWishlist}
-              isInCompare={isInCompare}
-              toggleCompare={toggleCompare}
-            />
-          </div>
-
-          {/* ═══ SLIDE 1: BESO FlexRise ═══ */}
-          <div
-            ref={card1Ref}
-            className="absolute inset-0 flex flex-col lg:grid lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center justify-between lg:justify-center rounded-[2.2rem] p-4 sm:p-6 md:p-8 lg:p-10 overflow-y-auto lg:overflow-hidden bg-gradient-to-br from-white/80 via-white/60 to-[#FFF7EC]/45 dark:from-[#241A12]/85 dark:via-[#1B130E]/80 dark:to-[#140D08]/85 backdrop-blur-2xl -webkit-backdrop-blur-2xl border border-white/85 dark:border-white/15 shadow-[0_28px_80px_rgba(79,49,20,0.13),_inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.5),_inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-inset ring-white/80 dark:ring-white/10 will-change-transform"
-            style={{
-              zIndex: 20,
-              transform: 'translate3d(0, 105%, 0) scale3d(1, 1, 1)',
-              opacity: 1,
-              backfaceVisibility: 'hidden',
-              WebkitBackfaceVisibility: 'hidden',
-              isolation: 'isolate',
-            }}
-          >
-            <SlideContent
-              slide={slides[1]}
-              allProducts={all}
-              onAddToCart={addToCart}
-              isInWishlist={isInWishlist}
-              toggleWishlist={toggleWishlist}
-              isInCompare={isInCompare}
-              toggleCompare={toggleCompare}
-            />
-          </div>
-
-          {/* ═══ SLIDE 2: BESO Prestige ═══ */}
-          <div
-            ref={card2Ref}
-            className="absolute inset-0 flex flex-col lg:grid lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center justify-between lg:justify-center rounded-[2.2rem] p-4 sm:p-6 md:p-8 lg:p-10 overflow-y-auto lg:overflow-hidden bg-gradient-to-br from-white/80 via-white/60 to-[#FFF7EC]/45 dark:from-[#241A12]/85 dark:via-[#1B130E]/80 dark:to-[#140D08]/85 backdrop-blur-2xl -webkit-backdrop-blur-2xl border border-white/85 dark:border-white/15 shadow-[0_28px_80px_rgba(79,49,20,0.13),_inset_0_1px_0_rgba(255,255,255,0.95)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.5),_inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-inset ring-white/80 dark:ring-white/10 will-change-transform"
-            style={{
-              zIndex: 30,
-              transform: 'translate3d(0, 105%, 0)',
-              backfaceVisibility: 'hidden',
-              WebkitBackfaceVisibility: 'hidden',
-              isolation: 'isolate',
-            }}
-          >
-            <SlideContent
-              slide={slides[2]}
-              allProducts={all}
-              onAddToCart={addToCart}
-              isInWishlist={isInWishlist}
-              toggleWishlist={toggleWishlist}
-              isInCompare={isInCompare}
-              toggleCompare={toggleCompare}
-            />
-          </div>
+        <div ref={trackRef} className="showcase-track" aria-label="Featured desks">
+          {FLAGSHIP_SLIDES.map((slide) => (
+            <div key={slide.id} className="showcase-card relative flex flex-col lg:grid lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center justify-center rounded-[2.2rem] p-4 sm:p-6 md:p-8 lg:p-10 bg-gradient-to-br from-white via-white to-[#FFF7EC] dark:from-surface-2 dark:via-surface dark:to-surfaceSubtle border border-line/15">
+              <SlideContent
+                slide={slide}
+                allProducts={all}
+                onAddToCart={addToCart}
+                isInWishlist={isInWishlist}
+                toggleWishlist={toggleWishlist}
+                isInCompare={isInCompare}
+                toggleCompare={toggleCompare}
+              />
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -402,33 +343,14 @@ const SlideContent = React.memo(function SlideContent({
     <>
       {/* Specular glass sheen highlight & ambient corner illumination */}
       <div
-        className="absolute inset-0 pointer-events-none rounded-[2.2rem]"
-        style={{
-          background:
-            'radial-gradient(ellipse at 6% 6%, rgba(255,255,255,0.72), transparent 48%), radial-gradient(ellipse at 92% 92%, rgb(var(--accent-rgb) / 0.09), transparent 45%)',
-        }}
+        className="showcase-sheen absolute inset-0 pointer-events-none rounded-[2.2rem]"
       />
 
       {/* Left Column on Desktop / Bottom on Mobile: Information & Spec Architecture */}
-      <div className="lg:col-span-7 space-y-2.5 sm:space-y-3.5 z-10 order-2 lg:order-1 w-full">
-        {/* Topline: Frosted badge with glowing dot + Rating */}
-        <div className="flex items-center justify-between gap-3 flex-wrap">
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/80 dark:border-white/20 bg-white/55 dark:bg-white/10 text-accent text-[11px] font-bold tracking-widest uppercase shadow-sm backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-accent shadow-[0_0_0_3px_rgba(255,85,0,0.2)] dark:shadow-[0_0_0_3px_rgba(255,85,0,0.28)]" />
-            <span>{slide.badge}</span>
-          </div>
-
-          <div className="text-xs text-ink/70 dark:text-ink/60 font-medium flex items-center gap-1.5 whitespace-nowrap bg-white/45 dark:bg-white/5 px-3 py-1 rounded-full border border-white/70 dark:border-white/10 shadow-sm backdrop-blur-sm">
-            <span className="text-[#E69B19] text-base leading-none">★</span>
-            <strong className="text-ink font-bold">{slide.rating}</strong>
-            <span className="opacity-40">|</span>
-            <span>{slide.reviews} reviews</span>
-          </div>
-        </div>
-
+      <div className="lg:col-span-5 space-y-2.5 sm:space-y-3.5 z-10 order-2 lg:order-1 w-full">
         {/* Title & Editorial Description */}
         <div>
-          <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] font-display font-bold text-ink tracking-tight leading-[1.06]">
+          <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.25rem] xl:text-[2.6rem] font-display font-semibold text-ink tracking-tight leading-[1.06]">
             {slide.name}
           </h3>
           <p className="text-xs sm:text-sm text-ink/75 font-normal mt-1 leading-relaxed max-w-xl">
@@ -437,11 +359,11 @@ const SlideContent = React.memo(function SlideContent({
         </div>
 
         {/* 4 Frosted Glass Feature Tiles (Inspired by beso-product-card.html) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 my-1 sm:my-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2 sm:gap-2.5 my-1 sm:my-2">
           {slide.featureSpecs.map((f: any) => (
             <div
               key={f.category}
-              className="min-h-[105px] sm:min-h-[120px] p-2.5 sm:p-3 text-center rounded-2xl border border-white/70 dark:border-white/15 bg-white/45 dark:bg-white/5 backdrop-blur-md shadow-[0_8px_20px_rgba(77,48,21,0.04)] flex flex-col items-center justify-between transition-all hover:bg-white/60 dark:hover:bg-white/10 hover:shadow-md"
+              className="min-h-[88px] sm:min-h-[105px] p-2.5 sm:p-3 text-center rounded-2xl border border-white/70 dark:border-white/15 bg-white/45 dark:bg-white/5 shadow-[0_8px_20px_rgba(77,48,21,0.04)] flex flex-col items-center justify-between transition-colors duration-150 hover:bg-white/60 dark:hover:bg-white/10 hover:shadow-md"
             >
               <div className="w-8 h-8 rounded-full border border-white/90 dark:border-white/20 bg-white/70 dark:bg-white/10 text-accent flex items-center justify-center text-xs font-bold shadow-sm showcase-spec-icon">
                 {f.icon}
@@ -454,7 +376,7 @@ const SlideContent = React.memo(function SlideContent({
                   {f.sub}
                 </span>
               </div>
-              <small className="block text-[8.5px] font-bold tracking-widest text-[#A19588] uppercase">
+              <small className="block text-[8.5px] font-bold tracking-widest text-faint uppercase">
                 {f.category}
               </small>
             </div>
@@ -473,32 +395,27 @@ const SlideContent = React.memo(function SlideContent({
               </span>
             )}
             {discountPercent && (
-              <span className="px-2.5 py-0.5 rounded-full bg-[#F9DFAD] dark:bg-[#4D3517] text-[#9A5B0B] dark:text-[#EBB874] text-[11px] font-extrabold shadow-sm">
+              <span className="px-2.5 py-0.5 rounded-full bg-[#F9DFAD] dark:bg-surface-2 text-[#9A5B0B] dark:text-ink text-[11px] font-extrabold shadow-sm">
                 {discountPercent}% OFF
               </span>
             )}
           </div>
 
-          <div className="text-xs text-ink/65 flex items-center gap-1.5 font-medium">
-            <span className="text-[rgb(var(--accent-rgb))] font-bold">♧</span>
-            <span>PAN-India White-Glove Setup · 5–7 Yr Warranty</span>
-          </div>
 
           <div className="flex items-center gap-2.5 pt-1.5 flex-wrap">
             {/* Primary Add to Cart button */}
             <button
               type="button"
               onClick={() => onAddToCart(activeProduct, 1)}
-              className="showcase-cta px-6 sm:px-8 py-3 rounded-full bg-[#2D1B10] text-[#FFFAF3] text-xs font-extrabold uppercase tracking-wider shadow-[0_10px_22px_rgba(61,37,29,0.25)] hover:translate-y-[-2px] hover:shadow-[0_14px_28px_rgba(61,37,29,0.3)] active:translate-y-0 transition-all flex items-center gap-2"
+              className="showcase-cta px-6 sm:px-8 py-3 rounded-full bg-[#2D1B10] text-[#FFFAF3] text-xs font-extrabold uppercase tracking-wider shadow-[0_10px_22px_rgba(61,37,29,0.25)] hover:translate-y-[-2px] hover:shadow-[0_14px_28px_rgba(61,37,29,0.3)] active:translate-y-0 transition-colors duration-150 flex items-center gap-2"
             >
-              <span>♧</span>
               <span>Add to Cart</span>
             </button>
 
             {/* Secondary Full Specs glass button */}
             <Link
               href={`/products/${slide.slug}`}
-              className="showcase-secondary px-5 py-3 rounded-full bg-white/55 dark:bg-white/10 backdrop-blur-md border border-white/80 dark:border-white/20 text-xs font-bold text-ink hover:bg-white/75 transition-all shadow-sm flex items-center gap-1.5"
+              className="showcase-secondary px-5 py-3 rounded-full bg-white/55 dark:bg-white/10 border border-white/80 dark:border-white/20 text-xs font-bold text-ink hover:bg-white/75 transition-colors duration-150 shadow-sm flex items-center gap-1.5"
             >
               <span>Full Specs</span>
               <span>→</span>
@@ -509,7 +426,7 @@ const SlideContent = React.memo(function SlideContent({
               <button
                 type="button"
                 onClick={() => toggleWishlist(slide.id)}
-                className={`w-11 h-11 rounded-full border backdrop-blur-md transition-all flex items-center justify-center shadow-sm ${
+                className={`w-11 h-11 rounded-full border transition-colors duration-150 flex items-center justify-center shadow-sm ${
                   wishlisted
                     ? 'bg-rose-50 border-rose-300 text-rose-500'
                     : 'showcase-secondary bg-white/55 dark:bg-white/10 border-white/80 dark:border-white/20 text-ink/60 hover:text-rose-500 hover:bg-white/75'
@@ -534,7 +451,7 @@ const SlideContent = React.memo(function SlideContent({
               <button
                 type="button"
                 onClick={() => toggleCompare(slide.id)}
-                className={`h-11 px-4 rounded-full border backdrop-blur-md transition-all inline-flex items-center justify-center gap-2 text-xs font-bold shadow-sm ${
+                className={`h-11 px-4 rounded-full border transition-colors duration-150 inline-flex items-center justify-center gap-2 text-xs font-bold shadow-sm ${
                   comparing
                     ? 'showcase-compare-active bg-accent/25 border-accent text-accent'
                     : 'showcase-secondary bg-white/55 dark:bg-white/10 border-white/80 dark:border-white/20 text-ink/60 hover:text-ink hover:bg-white/75'
@@ -552,55 +469,30 @@ const SlideContent = React.memo(function SlideContent({
         </div>
       </div>
 
-      {/* Right Column on Desktop / Top-Center on Mobile: Architectural Pedestal Showcase */}
-      <div className="lg:col-span-5 flex justify-center items-center relative z-10 w-full py-1 lg:py-0 order-1 lg:order-2">
-        <div className="w-full max-w-[220px] sm:max-w-[280px] md:max-w-[340px] lg:max-w-[450px] aspect-[4/5] rounded-[1.8rem] sm:rounded-[2.2rem] border border-white/80 dark:border-white/15 bg-gradient-to-b from-[#1C1510] to-[#0E0B08] relative shadow-[0_24px_60px_rgba(44,28,15,0.25)] overflow-hidden group flex items-center justify-center">
-          {/* Ambient Backlight inside frame */}
-          <div
-            className="absolute inset-0 pointer-events-none opacity-60"
-            style={{
-              background: 'radial-gradient(circle at 50% 50%, rgb(var(--accent-rgb) / 0.22), transparent 70%)',
-            }}
-          />
-          {/* Glass rim reflection */}
-          <div className="absolute inset-0 rounded-[1.8rem] sm:rounded-[2.2rem] ring-1 ring-inset ring-white/30 pointer-events-none z-10" />
-
-          {/* Floating Frosted Image Tag */}
-          <div className="absolute top-3.5 left-3.5 z-20 px-3 py-1 rounded-full bg-black/45 backdrop-blur-md border border-white/30 text-white text-[10px] tracking-widest font-bold uppercase shadow-sm">
-            {slide.badge}
-          </div>
-
-          {/* Floating Expand / Details Link Button */}
+      {/* Product image area */}
+      <div className="lg:col-span-7 flex items-center justify-center relative z-10 w-full order-1 lg:order-2">
+        <div className="showcase-product-stage w-full aspect-[16/9] lg:aspect-[4/3] max-h-[550px] rounded-[1.8rem] sm:rounded-[2rem] relative overflow-hidden group flex items-center justify-center">
           <Link
             href={`/products/${slide.slug}`}
-            className="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-full bg-white/75 backdrop-blur-md border border-white/80 text-stone-900 flex items-center justify-center text-xs hover:scale-110 transition-transform shadow-md"
-            title="View Product Specs"
-          >
-            ↗
-          </Link>
-
-          {/* Product Image Link with smooth hover scale */}
-          <Link
-            href={`/products/${slide.slug}`}
-            className="w-full h-full flex items-center justify-center relative z-0 cursor-pointer"
+            className="w-full h-full flex items-center justify-center relative cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
             aria-label={`View ${slide.name} specifications`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={slide.image}
+              decoding="async"
               onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src = slide.fallbackImage;
+                if (e.currentTarget.getAttribute('src') !== slide.fallbackImage) {
+                  e.currentTarget.src = slide.fallbackImage;
+                }
               }}
               alt={slide.name}
-              className="w-full h-full object-contain p-3 sm:p-5 group-hover:scale-105 transition-transform duration-700 drop-shadow-[0_15px_30px_rgba(0,0,0,0.5)]"
+              className="showcase-product-image w-full h-full object-contain p-1 sm:p-2 lg:p-3 group-hover:scale-[1.025] transition-transform duration-200"
             />
+            <span aria-hidden="true" className="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 rounded-full bg-surface border border-line/15 text-ink flex items-center justify-center text-base group-hover:border-accent transition-colors">
+              ↗
+            </span>
           </Link>
-
-          {/* Bottom Glass Footer Tag */}
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white/90 text-[10px] font-medium tracking-wider whitespace-nowrap flex items-center gap-1.5 shadow-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-            <span>Direct Factory Engineering</span>
-          </div>
         </div>
       </div>
     </>
