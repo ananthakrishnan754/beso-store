@@ -107,7 +107,7 @@ const FLAGSHIP_SLIDES: FlagshipSlide[] = [
   },
 ];
 
-const DESKTOP_SHOWCASE = '(min-width: 1280px) and (min-height: 720px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)';
+const DESKTOP_SHOWCASE = '(prefers-reduced-motion: no-preference)';
 const clampProgress = (value: number) => Math.min(1, Math.max(0, value));
 const easeProgress = (value: number) => {
   const t = clampProgress(value);
@@ -271,7 +271,7 @@ export function FeaturedSlideOverShowcase() {
             Featured desks
           </h2>
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1.5 p-1 rounded-full bg-[#F2EADC] dark:bg-surface-2 border border-[#E2D5C3] dark:border-white/15 shadow-sm">
+            <div className="flex items-center gap-1.5 p-1 rounded-full bg-white/65 dark:bg-surface-2/70 backdrop-blur-md border border-white/75 dark:border-white/15 shadow-sm">
               {FLAGSHIP_SLIDES.map((slide, index) => (
                 <button
                   key={slide.id}
@@ -296,7 +296,7 @@ export function FeaturedSlideOverShowcase() {
 
         <div ref={trackRef} className="showcase-track" aria-label="Featured desks">
           {FLAGSHIP_SLIDES.map((slide) => (
-            <div key={slide.id} className="showcase-card relative flex flex-col lg:grid lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center justify-center rounded-[2.2rem] p-4 sm:p-6 md:p-8 lg:p-10 bg-gradient-to-br from-white via-white to-[#FFF7EC] dark:from-surface-2 dark:via-surface dark:to-surfaceSubtle border border-line/15">
+            <div key={slide.id} className="showcase-card relative flex flex-col lg:grid lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center justify-center rounded-[2.2rem] p-4 sm:p-6 md:p-8 lg:p-10 bg-gradient-to-br from-white/80 via-white/65 to-[#FFF7EC]/55 dark:from-surface-2/85 dark:via-surface/75 dark:to-surfaceSubtle/80 backdrop-blur-xl border border-white/80 dark:border-white/20 shadow-[0_20px_60px_rgba(79,49,20,0.14),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.1)]">
               <SlideContent
                 slide={slide}
                 allProducts={all}
