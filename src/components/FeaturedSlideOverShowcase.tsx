@@ -296,7 +296,7 @@ export function FeaturedSlideOverShowcase() {
 
         <div ref={trackRef} className="showcase-track" aria-label="Featured desks">
           {FLAGSHIP_SLIDES.map((slide) => (
-            <div key={slide.id} className="showcase-card relative flex flex-col lg:grid lg:grid-cols-12 gap-3 sm:gap-4 lg:gap-6 items-center justify-center rounded-[1.8rem] p-4 sm:p-5 md:p-6 lg:p-7 bg-gradient-to-br from-white/80 via-white/65 to-[#FFF7EC]/55 dark:from-surface-2/85 dark:via-surface/75 dark:to-surfaceSubtle/80 backdrop-blur-xl border border-white/80 dark:border-white/20 shadow-[0_20px_60px_rgba(79,49,20,0.14),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.1)]">
+            <div key={slide.id} className="showcase-card relative flex flex-col lg:grid lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center justify-center rounded-[2.2rem] p-4 sm:p-6 md:p-8 lg:p-10 bg-gradient-to-br from-white/80 via-white/65 to-[#FFF7EC]/55 dark:from-surface-2/85 dark:via-surface/75 dark:to-surfaceSubtle/80 backdrop-blur-xl border border-white/80 dark:border-white/20 shadow-[0_20px_60px_rgba(79,49,20,0.14),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.38),inset_0_1px_0_rgba(255,255,255,0.1)]">
               <SlideContent
                 slide={slide}
                 allProducts={all}
@@ -348,11 +348,14 @@ const SlideContent = React.memo(function SlideContent({
 
       {/* Left Column on Desktop / Bottom on Mobile: Information & Spec Architecture */}
       <div className="lg:col-span-5 space-y-2.5 sm:space-y-3.5 z-10 order-2 lg:order-1 w-full">
-        {/* Title */}
+        {/* Title & Editorial Description */}
         <div>
-          <h3 className="text-xl sm:text-2xl md:text-[1.65rem] lg:text-[1.75rem] font-display font-semibold text-ink tracking-tight leading-[1.12]">
+          <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.25rem] xl:text-[2.6rem] font-display font-semibold text-ink tracking-tight leading-[1.06]">
             {slide.name}
           </h3>
+          <p className="text-xs sm:text-sm text-ink/75 font-normal mt-1 leading-relaxed max-w-xl">
+            {slide.desc}
+          </p>
         </div>
 
         {/* 4 Frosted Glass Feature Tiles (Inspired by beso-product-card.html) */}
@@ -360,20 +363,20 @@ const SlideContent = React.memo(function SlideContent({
           {slide.featureSpecs.map((f: any) => (
             <div
               key={f.category}
-              className="min-h-[66px] sm:min-h-[78px] p-2 text-center rounded-xl border border-white/70 dark:border-white/15 bg-white/45 dark:bg-white/5 shadow-[0_8px_20px_rgba(77,48,21,0.04)] flex flex-col items-center justify-between transition-colors duration-150 hover:bg-white/60 dark:hover:bg-white/10 hover:shadow-md"
+              className="min-h-[88px] sm:min-h-[105px] p-2.5 sm:p-3 text-center rounded-2xl border border-white/70 dark:border-white/15 bg-white/45 dark:bg-white/5 shadow-[0_8px_20px_rgba(77,48,21,0.04)] flex flex-col items-center justify-between transition-colors duration-150 hover:bg-white/60 dark:hover:bg-white/10 hover:shadow-md"
             >
-              <div className="w-6 h-6 rounded-full border border-white/90 dark:border-white/20 bg-white/70 dark:bg-white/10 text-accent flex items-center justify-center text-[10px] font-bold shadow-sm showcase-spec-icon">
+              <div className="w-8 h-8 rounded-full border border-white/90 dark:border-white/20 bg-white/70 dark:bg-white/10 text-accent flex items-center justify-center text-xs font-bold shadow-sm showcase-spec-icon">
                 {f.icon}
               </div>
               <div className="my-0.5">
-                <b className="block text-[11px] font-bold text-ink leading-tight">
+                <b className="block text-xs font-bold text-ink leading-tight">
                   {f.highlight}
                 </b>
-                <span className="block text-[9px] text-ink/65 leading-tight mt-0.5">
+                <span className="block text-[10px] text-ink/65 leading-tight mt-0.5">
                   {f.sub}
                 </span>
               </div>
-              <small className="block text-[7.5px] font-bold tracking-widest text-faint uppercase">
+              <small className="block text-[8.5px] font-bold tracking-widest text-faint uppercase">
                 {f.category}
               </small>
             </div>
@@ -383,7 +386,7 @@ const SlideContent = React.memo(function SlideContent({
         {/* Price, Shipping & Interactive Action Buttons */}
         <div className="space-y-2 pt-2 border-t border-white/60 dark:border-white/10">
           <div className="flex items-center gap-3 flex-wrap">
-            <span className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-ink tracking-tight">
+            <span className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink tracking-tight">
               {formatPrice(slide.price)}
             </span>
             {slide.originalPrice && (
@@ -404,7 +407,7 @@ const SlideContent = React.memo(function SlideContent({
             <button
               type="button"
               onClick={() => onAddToCart(activeProduct, 1)}
-              className="showcase-cta px-5 sm:px-6 py-2.5 rounded-full bg-[#2D1B10] text-[#FFFAF3] text-[11px] font-extrabold uppercase tracking-wider shadow-[0_10px_22px_rgba(61,37,29,0.25)] hover:translate-y-[-2px] hover:shadow-[0_14px_28px_rgba(61,37,29,0.3)] active:translate-y-0 transition-colors duration-150 flex items-center gap-2"
+              className="showcase-cta px-6 sm:px-8 py-3 rounded-full bg-[#2D1B10] text-[#FFFAF3] text-xs font-extrabold uppercase tracking-wider shadow-[0_10px_22px_rgba(61,37,29,0.25)] hover:translate-y-[-2px] hover:shadow-[0_14px_28px_rgba(61,37,29,0.3)] active:translate-y-0 transition-colors duration-150 flex items-center gap-2"
             >
               <span>Add to Cart</span>
             </button>
@@ -412,7 +415,7 @@ const SlideContent = React.memo(function SlideContent({
             {/* Secondary Full Specs glass button */}
             <Link
               href={`/products/${slide.slug}`}
-              className="showcase-secondary px-4 py-2.5 rounded-full bg-white/55 dark:bg-white/10 border border-white/80 dark:border-white/20 text-[11px] font-bold text-ink hover:bg-white/75 transition-colors duration-150 shadow-sm flex items-center gap-1.5"
+              className="showcase-secondary px-5 py-3 rounded-full bg-white/55 dark:bg-white/10 border border-white/80 dark:border-white/20 text-xs font-bold text-ink hover:bg-white/75 transition-colors duration-150 shadow-sm flex items-center gap-1.5"
             >
               <span>Full Specs</span>
               <span>→</span>
@@ -468,7 +471,7 @@ const SlideContent = React.memo(function SlideContent({
 
       {/* Product image area */}
       <div className="lg:col-span-7 flex items-center justify-center relative z-10 w-full order-1 lg:order-2">
-        <div className="showcase-product-stage w-full aspect-[16/9] lg:aspect-[4/3] max-h-[440px] rounded-[1.5rem] sm:rounded-[1.8rem] relative overflow-hidden group flex items-center justify-center">
+        <div className="showcase-product-stage w-full aspect-[16/9] lg:aspect-[4/3] max-h-[550px] rounded-[1.8rem] sm:rounded-[2rem] relative overflow-hidden group flex items-center justify-center">
           <Link
             href={`/products/${slide.slug}`}
             className="w-full h-full flex items-center justify-center relative cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"

@@ -38,8 +38,8 @@ export function ShowroomHighlight() {
   }, []);
 
   return (
-    <section className="w-full px-4 sm:px-6 md:px-10 lg:px-16 py-12 md:py-16 border-t border-line/10 bg-app">
-      <div className="relative rounded-[2rem] bg-gradient-to-br from-surface to-surfaceSubtle border border-line/15 overflow-hidden p-5 sm:p-7 md:p-9 grid lg:grid-cols-12 gap-6 lg:gap-8 items-center shadow-xl">
+    <section className="w-full px-4 sm:px-6 md:px-10 lg:px-16 py-24 border-t border-line/10 bg-app">
+      <div className="relative rounded-[2.5rem] bg-gradient-to-br from-surface to-surfaceSubtle border border-line/15 overflow-hidden p-8 sm:p-12 md:p-16 grid lg:grid-cols-12 gap-10 items-center shadow-xl">
         {/* Ambient Glow */}
         <div
           className="absolute top-0 right-0 w-[450px] h-[450px] pointer-events-none"
@@ -49,42 +49,64 @@ export function ShowroomHighlight() {
         />
 
         {/* Content Column */}
-        <div className="lg:col-span-7 space-y-4 z-10">
+        <div className="lg:col-span-7 space-y-6 z-10">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-ink tracking-tight leading-tight">
             Visit our <span className="text-gradient">showroom</span>
           </h2>
 
-          <div className="p-4 rounded-2xl bg-white/70 dark:bg-surface/85 border border-white/80 dark:border-white/15 shadow-[0_12px_28px_rgba(0,0,0,0.06)] flex items-start gap-3">
-            <span className="text-xl mt-0.5">📍</span>
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <h4 className="font-extrabold text-sm text-ink">Hyderabad Flagship Showroom</h4>
-                <span className="px-2 py-0.5 rounded-full bg-accent text-white text-[9px] font-bold">
-                  Primary
-                </span>
+          <p className="text-sm sm:text-base text-ink/65 leading-relaxed max-w-xl">
+            Explore chairs, desks and finishes in person. Our team can help you choose furniture for your workspace.
+          </p>
+
+          <div className="space-y-4 pt-2">
+            {/* Hyderabad Flagship */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-surface/85 border border-white/80 dark:border-white/15 shadow-[0_12px_28px_rgba(0,0,0,0.06),_inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.4),_inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-accent/40 hover:-translate-y-0.5 transition-all flex items-start gap-4">
+              <span className="text-2xl mt-0.5">📍</span>
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <h4 className="font-extrabold text-sm text-ink">Hyderabad Flagship Showroom</h4>
+                  <span className="px-2.5 py-0.5 rounded-full bg-accent text-white text-[10px] font-bold border border-accent/25 shadow-[0_0_10px_rgb(var(--accent-rgb)/0.2)]">
+                    Primary Showroom
+                  </span>
+                </div>
+                <p className="text-xs text-ink/75">
+                  5-8-91/5, Mahesh Nagar Colony, Abids, Hyderabad, Telangana – 500001
+                </p>
+                <p className="text-[11px] text-ink/50">
+                  Mon – Sat: 10:00 AM – 8:00 PM IST (Sundays by appointment)
+                </p>
               </div>
-              <p className="text-xs text-ink/75">
-                5-8-91/5, Mahesh Nagar Colony, Abids, Hyderabad, Telangana – 500001
-              </p>
-              <p className="text-[11px] text-ink/50">
-                Mon – Sat: 10:00 AM – 8:00 PM IST (Sundays by appointment)
-              </p>
+            </div>
+
+            {/* Hyderabad Warehouse & Logistics */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-white/70 dark:bg-surface/85 border border-white/80 dark:border-white/15 shadow-[0_12px_28px_rgba(0,0,0,0.06),_inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.4),_inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-accent/40 hover:-translate-y-0.5 transition-all flex items-start gap-4">
+              <span className="text-2xl mt-0.5">🏢</span>
+              <div className="space-y-1">
+                <h4 className="font-extrabold text-sm text-ink">Hyderabad Warehouse &amp; Logistics Hub</h4>
+                <p className="text-xs text-ink/75">
+                  Kattedan Rd, Telangana NGOs Colony, Rajendranagar Mandal,
+                  Hyderabad, Telangana – 500077
+                </p>
+                <p className="text-[11px] text-ink/50">
+                  Mon – Sat: 10:00 AM – 7:30 PM IST · Bulk B2B Dispatches
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
               href="https://maps.app.goo.gl/SvXdqnLb9Jdx9hBx8"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full bg-ink text-app text-[11px] uppercase tracking-wider font-extrabold shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2"
+              className="px-8 py-3.5 rounded-full bg-ink text-app text-xs uppercase tracking-wider font-extrabold shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-2"
             >
-              <span>Get Directions</span>
+              <span>Get Directions on Google Maps</span>
               <span>↗</span>
             </a>
             <Link
               href="/contact?intent=consultation#contact-form"
-              className="px-5 py-3 rounded-full border border-line/15 text-[11px] font-bold text-ink hover:bg-surfaceSubtle transition-all"
+              className="px-6 py-3.5 rounded-full border border-line/15 text-xs font-bold text-ink hover:bg-surfaceSubtle transition-all"
             >
               Schedule Consultation
             </Link>
@@ -93,7 +115,7 @@ export function ShowroomHighlight() {
 
         {/* Right side: Dual-Video Loop Player with Smooth Crossfade */}
         <div className="lg:col-span-5 relative z-10 flex justify-center">
-          <div ref={stageRef} className="w-full max-w-lg rounded-[1.8rem] overflow-hidden border border-line/15 shadow-2xl relative bg-[#0b0e12] aspect-[4/3]">
+          <div ref={stageRef} className="w-full max-w-md rounded-3xl overflow-hidden border border-line/15 shadow-2xl relative bg-[#0b0e12] aspect-[4/5]">
             {/* Video Clip A */}
             <video
               ref={videoRefA}
@@ -139,7 +161,10 @@ export function ShowroomHighlight() {
                   }`}
                 />
               </div>
-              <h4 className="text-sm font-extrabold">Walk Through Our Experience Centre</h4>
+              <h4 className="text-base font-extrabold">Walk Through Our Experience Center</h4>
+              <p className="text-xs text-white/70">
+                Over 40+ configured ergonomic chairs, director tables, and dual-motor smart desks available to test.
+              </p>
             </div>
           </div>
         </div>
