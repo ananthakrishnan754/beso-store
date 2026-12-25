@@ -271,7 +271,7 @@ export function FeaturedSlideOverShowcase() {
             Featured desks
           </h2>
           <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1.5 p-1 rounded-full bg-[#F2EADC] dark:bg-surface-2 border border-[#E2D5C3] dark:border-white/15 shadow-sm">
+            <div className="flex items-center gap-1.5 p-1 rounded-full bg-white/45 dark:bg-white/[0.06] backdrop-blur-xl border border-white/60 dark:border-white/15 shadow-[0_8px_24px_rgba(79,49,20,0.08),inset_0_1px_0_rgba(255,255,255,0.8)] dark:shadow-[0_8px_24px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.1)]">
               {FLAGSHIP_SLIDES.map((slide, index) => (
                 <button
                   key={slide.id}
@@ -280,7 +280,7 @@ export function FeaturedSlideOverShowcase() {
                   className={'px-3.5 py-2 rounded-full text-xs font-mono font-bold transition-colors duration-150 ' +
                     (activeSlideIdx === index
                       ? 'showcase-active-slide bg-ink text-app shadow-sm'
-                      : 'text-ink/55 hover:text-ink hover:bg-surface')}
+                      : 'text-ink/55 hover:text-ink hover:bg-white/50 dark:hover:bg-white/10')}
                   aria-label={'Show desk ' + (index + 1)}
                   aria-pressed={activeSlideIdx === index}
                 >
@@ -288,7 +288,7 @@ export function FeaturedSlideOverShowcase() {
                 </button>
               ))}
             </div>
-            <div className="hidden sm:flex w-28 h-2 bg-[#F2EADC] dark:bg-surface-2 rounded-full overflow-hidden border border-[#E2D5C3] dark:border-white/15 p-0.5">
+            <div className="hidden sm:flex w-28 h-2 bg-white/40 dark:bg-white/[0.06] backdrop-blur-xl rounded-full overflow-hidden border border-white/60 dark:border-white/15 p-0.5">
               <div ref={progressBarRef} className="h-full w-full bg-accent rounded-full origin-left" style={{ transform: 'scaleX(0)' }} />
             </div>
           </div>
@@ -296,7 +296,7 @@ export function FeaturedSlideOverShowcase() {
 
         <div ref={trackRef} className="showcase-track" aria-label="Featured desks">
           {FLAGSHIP_SLIDES.map((slide) => (
-            <div key={slide.id} className="showcase-card relative flex flex-col lg:grid lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center justify-center rounded-[2.2rem] p-4 sm:p-6 md:p-8 lg:p-10 bg-gradient-to-br from-white via-white to-[#FFF7EC] dark:from-surface-2 dark:via-surface dark:to-surfaceSubtle border border-line/15">
+            <div key={slide.id} className="showcase-card relative flex flex-col lg:grid lg:grid-cols-12 gap-3 sm:gap-5 lg:gap-8 items-center justify-center rounded-[2.2rem] p-4 sm:p-6 md:p-8 lg:p-10 bg-white/55 dark:bg-white/[0.06] backdrop-blur-2xl backdrop-saturate-150 border border-white/70 dark:border-white/15 shadow-[0_24px_80px_rgba(79,49,20,0.16),inset_0_1px_0_rgba(255,255,255,0.9)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.12)]">
               <SlideContent
                 slide={slide}
                 allProducts={all}

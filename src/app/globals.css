@@ -1022,27 +1022,27 @@ html[data-design-mode='1'] .scroll-progress {
  * ───────────────────────────────────────────────────────────────────────── */
 :root,
 [data-theme] {
-  --accent-rgb: 255 100 10;
-  --accent-2-rgb: 255 133 61;
-  --accent-hover-rgb: 224 82 0;
-  --on-accent-rgb: 23 17 13;
-  --brand-lime: 255 100 10;
-  --brand-grad-1-rgb: 255 122 26;
-  --brand-grad-2-rgb: 255 85 0;
-  --brand-grad-3-rgb: 224 68 0;
+  --accent-rgb: 150 88 27;
+  --accent-2-rgb: 252 127 4;
+  --accent-hover-rgb: 252 135 21;
+  --on-accent-rgb: 251 244 238;
+  --brand-lime: 150 88 27;
+  --brand-grad-1-rgb: 252 135 21;
+  --brand-grad-2-rgb: 150 88 27;
+  --brand-grad-3-rgb: 196 122 44;
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Poppins', system-ui, sans-serif;
 }
 
 [data-theme='dark-obsidian-oak'] {
-  --accent-rgb: 255 100 10;
-  --accent-2-rgb: 255 133 61;
-  --accent-hover-rgb: 217 81 12;
-  --gold-rgb: 255 100 10;
-  --brand-lime: 255 100 10;
+  --accent-rgb: 150 88 27;
+  --accent-2-rgb: 252 127 4;
+  --accent-hover-rgb: 252 135 21;
+  --gold-rgb: 224 154 69;
+  --brand-lime: 150 88 27;
   --glow-rgb: 27 27 27;
   --glow-color: rgba(0, 0, 0, 0.3);
-  --glow-strong: rgba(255, 100, 10, 0.22);
+  --glow-strong: rgba(150, 88, 27, 0.22);
 }
 
 /* ─── Product page palette preview (client review) ────────────────────────
@@ -1056,9 +1056,9 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] {
   color-scheme: dark;
 
   /* Client palette */
-  --primary: #FF640A;
-  --primary-hover: #FF853D;
-  --primary-active: #D9510C;
+  --primary: #96581B;
+  --primary-hover: #FC8715;
+  --primary-active: #7A4512;
   --secondary: #FBF4EE;
   --bg-primary: #0B0B0B;
   --bg-secondary: #111111;
@@ -1071,10 +1071,10 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] {
   --text-muted: #A39D97;
   --text-disabled: #77716D;
   --border-primary: #303030;
-  --border-selected: #FF640A;
+  --border-selected: #96581B;
   --selection-bg: #2A1A12;
   --progress-track: #292929;
-  --progress-fill: #FF640A;
+  --progress-fill: #96581B;
 
   /* Site token mapping */
   --app-rgb: 11 11 11;
@@ -1084,11 +1084,11 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] {
   --ink-rgb: 251 244 238;
   --soft-rgb: 214 208 202;
   --faint-rgb: 163 157 151;
-  --accent-rgb: 255 100 10;
-  --accent-2-rgb: 255 133 61;
-  --on-accent-rgb: 23 17 13;
+  --accent-rgb: 150 88 27;
+  --accent-2-rgb: 252 127 4;
+  --on-accent-rgb: 251 244 238;
   --danger-rgb: 217 81 12;
-  --gold-rgb: 255 100 10;
+  --gold-rgb: 224 154 69;
   --line-rgb: 48 48 48;
   --line-strong-rgb: 48 48 48;
   --glass: rgba(25, 25, 25, 0.92);
@@ -1096,8 +1096,8 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] {
   --shadow-color-strong: rgba(0, 0, 0, 0.85);
   --glow-rgb: 27 27 27;
   --glow-color: rgba(0, 0, 0, 0.3);
-  --glow-strong: rgba(255, 100, 10, 0.22);
-  --brand-lime: 255 100 10;
+  --glow-strong: rgba(150, 88, 27, 0.22);
+  --brand-lime: 150 88 27;
 }
 
 /* Second client colour option: keep the same dark surfaces and swap the
@@ -1155,12 +1155,12 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] .product-stage-
   --ink-rgb: 251 244 238;
   --soft-rgb: 214 208 202;
   --faint-rgb: 163 157 151;
-  --accent-rgb: 255 100 10;
-  --accent-2-rgb: 255 133 61;
-  --accent-hover-rgb: 224 82 0;
-  --on-accent-rgb: 13 13 13;
+  --accent-rgb: 150 88 27;
+  --accent-2-rgb: 252 127 4;
+  --accent-hover-rgb: 252 135 21;
+  --on-accent-rgb: 251 244 238;
   --danger-rgb: 220 80 60;
-  --gold-rgb: 255 100 10;
+  --gold-rgb: 224 154 69;
   --line-rgb: 255 255 255;
   --line-strong-rgb: 255 255 255;
   --glass: rgba(20, 20, 20, 0.92);
@@ -1168,8 +1168,8 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] .product-stage-
   --shadow-color-strong: rgba(0, 0, 0, 0.85);
   --glow-rgb: 28 28 28;
   --glow-color: rgba(0, 0, 0, 0.3);
-  --glow-strong: rgba(255, 100, 10, 0.22);
-  --brand-lime: 255 100 10;
+  --glow-strong: rgba(150, 88, 27, 0.22);
+  --brand-lime: 150 88 27;
   --brand-grad-1-rgb: 251 244 238;
   --brand-grad-2-rgb: 251 244 238;
   --brand-grad-3-rgb: 251 244 238;
@@ -1206,11 +1206,15 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] .product-stage-
 }
 
 .showcase-sheen {
-  background: radial-gradient(ellipse at 6% 6%, rgba(255,255,255,0.72), transparent 48%);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(255, 255, 255, 0.72), transparent 42%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 38%);
 }
 
 .dark .showcase-sheen {
-  background: radial-gradient(ellipse at 6% 6%, rgba(255,255,255,0.065), transparent 50%);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(255, 255, 255, 0.12), transparent 42%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent 38%);
 }
 
 :is([data-theme='dark-obsidian-oak'], [data-theme='rich-amber']) :is(.showcase-cta, .btn-beso) {
@@ -1346,17 +1350,43 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] .product-stage-
 }
 
 
-/* A generous, image-first product stage for the featured desks. */
+/* A generous, image-first glass stage for the featured desks. */
+.showcase-section {
+  background: rgb(var(--app-rgb));
+  isolation: isolate;
+}
+
+.showcase-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(55% 45% at 12% 18%, rgb(var(--accent-rgb) / 0.18), transparent 70%),
+    radial-gradient(50% 45% at 88% 78%, rgb(var(--gold-rgb) / 0.16), transparent 70%),
+    radial-gradient(40% 40% at 50% 50%, rgb(var(--accent-2-rgb) / 0.08), transparent 70%);
+}
+
+.showcase-sticky {
+  position: relative;
+  z-index: 1;
+}
+
 .showcase-product-stage {
-  background: radial-gradient(ellipse at 50% 46%, rgb(var(--surface-rgb)) 0%, rgb(var(--surface-subtle-rgb)) 72%);
-  border: 1px solid rgb(var(--line-rgb) / 0.12);
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.12));
+  border: 1px solid rgb(255 255 255 / 0.65);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 18px 50px rgb(79 49 20 / 0.12);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
 }
 
 .dark .showcase-product-stage {
   background:
-    radial-gradient(ellipse at 50% 73%, rgb(var(--accent-rgb) / 0.07), transparent 58%),
-    radial-gradient(ellipse at 50% 43%, rgb(var(--surface-2-rgb)) 0%, rgb(var(--surface-rgb)) 72%);
-  border-color: rgb(var(--line-rgb) / 0.13);
+    radial-gradient(ellipse at 50% 73%, rgb(var(--accent-rgb) / 0.10), transparent 58%),
+    linear-gradient(135deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02));
+  border-color: rgb(255 255 255 / 0.16);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 18px 50px rgb(0 0 0 / 0.4);
 }
 
 .showcase-product-image {
@@ -1385,6 +1415,28 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] .product-stage-
   min-width: 0;
   scroll-snap-align: start;
   box-shadow: 0 4px 12px rgb(var(--ink-rgb) / 0.06);
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.showcase-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(255, 255, 255, 0.12) 38%,
+    rgb(var(--accent-rgb) / 0.35) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 30;
 }
 @media (min-width: 1280px) and (min-height: 720px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .showcase-section {
@@ -1420,6 +1472,8 @@ html[data-product-theme='white'][data-theme='dark-obsidian-oak'] .product-stage-
 @media (hover: none), (pointer: coarse), (max-width: 767px) {
   .glass-header,
   .dark .glass-header,
+  .showcase-card,
+  .showcase-product-stage,
   [class*="backdrop-blur"] {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
